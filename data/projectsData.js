@@ -1,10 +1,1 @@
-const projectsData = [
-  {
-    title: 'Portfolio WebSite',
-    description: `Todos meus projetos estarão sendo hospedados nesse site`,
-    imgSrc: '/static/images/portfolioWebPage.png',
-    href: 'https://claytonpereira.com/',
-  },
-]
-
-export default projectsData
+export default [{ title: 'Portfolio Website', description: 'Todos meus projetos estarão sendo hospedados nesse site', descriptionEn: 'My personal portfolio and software projects.', imgSrc: '/static/images/portfolioWebPage.png', href: 'https://claytonpereira.com/' }]

@@ -2,10 +2,10 @@ const siteMetadata = {
   title: 'Hub da Web Blog',
   author: 'Clayton Pereira',
   headerTitle: 'Hub Da Web',
-  description: 'Tutorias e novidades relacionados ao desenvolvimento de software',
-  language: 'pt-BR',
+  description: 'Practical technology tutorials and troubleshooting guides',
+  language: 'en',
   siteUrl: 'https://hubdaweb.com.br',
-  siteRepo: 'https://github.com/timlrx/tailwind-nextjs-starter-blog',
+  siteRepo: 'https://github.com/cpereiramt/hubDaWebBlogNextJS',
   siteLogo: '/static/images/logo_hubdaweb_blog.png',
   image: '/static/images/perfil.jfif',
   socialBanner: '/static/images/opengraph-image.jpg',
@@ -15,7 +15,7 @@ const siteMetadata = {
   facebook: 'https://facebook.com',
   youtube: 'https://youtube.com', */
   linkedin: 'https://www.linkedin.com/in/clayton-pereira-96071797/',
-  locale: 'pt-BR',
+  locale: 'en',
   analytics: {
     // supports plausible, simpleAnalytics or googleAnalytics
     plausibleDataDomain: 'hubdaweb.com.br', // e.g. tailwind-nextjs-starter-blog.vercel.app

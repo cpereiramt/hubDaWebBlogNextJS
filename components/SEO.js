@@ -1,15 +1,38 @@
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import siteMetadata from '@/data/siteMetadata'
+import { localeForPath, equivalentPages } from '@/lib/i18n'
+
+function canonicalPath(path) {
+  const clean = path.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+  return clean === '/blog/page/1' ? '/blog/' : clean === '/' ? '/' : clean + '/'
+}
+
+function seoInfo(router) {
+  return {
+    canonical: siteMetadata.siteUrl + canonicalPath(router.asPath),
+    locale: localeForPath(router.pathname),
+    equivalents: equivalentPages(router.pathname),
+  }
+}
 
 export const PageSeo = ({ title, description }) => {
   const router = useRouter()
+  const { canonical, locale, equivalents } = seoInfo(router)
   return (
     <Head>
       <title>{`${title}`}</title>
       <meta name="robots" content="follow, index" />
+      <meta property="og:locale" content={locale.replace('-', '_')} />
       <meta name="description" content={description} />
-      <meta property="og:url" content={`${siteMetadata.siteUrl}${router.asPath}`} />
+      <link rel="canonical" href={canonical} />
+      {equivalents && (
+        <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl + equivalents.en} />
+      )}
+      {equivalents && (
+        <link rel="alternate" hrefLang="pt-BR" href={siteMetadata.siteUrl + equivalents.pt} />
+      )}
+      <meta property="og:url" content={canonical} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={siteMetadata.title} />
       <meta property="og:description" content={description} />
@@ -26,12 +49,21 @@ export const PageSeo = ({ title, description }) => {
 
 export const TagSeo = ({ title, description }) => {
   const router = useRouter()
+  const { canonical, locale, equivalents } = seoInfo(router)
   return (
     <Head>
       <title>{`${title}`}</title>
       <meta name="robots" content="follow, index" />
+      <meta property="og:locale" content={locale.replace('-', '_')} />
       <meta name="description" content={description} />
-      <meta property="og:url" content={`${siteMetadata.siteUrl}${router.asPath}`} />
+      <link rel="canonical" href={canonical} />
+      {equivalents && (
+        <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl + equivalents.en} />
+      )}
+      {equivalents && (
+        <link rel="alternate" hrefLang="pt-BR" href={siteMetadata.siteUrl + equivalents.pt} />
+      )}
+      <meta property="og:url" content={canonical} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={siteMetadata.title} />
       <meta property="og:description" content={description} />
@@ -54,6 +86,7 @@ export const TagSeo = ({ title, description }) => {
 
 export const BlogSeo = ({ authorDetails, title, summary, date, lastmod, url, images = [] }) => {
   const router = useRouter()
+  const { canonical, locale } = seoInfo(router)
   const publishedAt = new Date(date).toISOString()
   const modifiedAt = new Date(lastmod || date).toISOString()
   let imagesArr =
@@ -106,6 +139,7 @@ export const BlogSeo = ({ authorDetails, title, summary, date, lastmod, url, ima
       },
     },
     description: summary,
+    inLanguage: locale,
   }
 
   return (
@@ -113,8 +147,9 @@ export const BlogSeo = ({ authorDetails, title, summary, date, lastmod, url, ima
       <Head>
         <title>{`${title}`}</title>
         <meta name="robots" content="follow, index" />
+        <meta property="og:locale" content={locale.replace('-', '_')} />
         <meta name="description" content={summary} />
-        <meta property="og:url" content={`${siteMetadata.siteUrl}${router.asPath}`} />
+        <meta property="og:url" content={canonical} />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content={siteMetadata.title} />
         <meta property="og:description" content={summary} />
@@ -129,7 +164,7 @@ export const BlogSeo = ({ authorDetails, title, summary, date, lastmod, url, ima
         <meta name="twitter:image" content={featuredImages[0].url} />
         {date && <meta property="article:published_time" content={publishedAt} />}
         {lastmod && <meta property="article:modified_time" content={modifiedAt} />}
-        <link rel="canonical" href={`${siteMetadata.siteUrl}${router.asPath}`} />
+        <link rel="canonical" href={canonical} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData, null, 2) }}

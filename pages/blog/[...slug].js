@@ -56,8 +56,8 @@ export default function Blog({ post, authorDetails, prev, next }) {
       ) : (
         <div className="mt-24 text-center">
           <PageTitle>
-            Under Construction{' '}
-            <span role="img" aria-label="roadwork sign">
+            Em construção{' '}
+            <span role="img" aria-label="Obras">
               🚧
             </span>
           </PageTitle>

@@ -1,51 +1,48 @@
 const fs = require('fs')
+const path = require('path')
 const globby = require('globby')
-const prettier = require('prettier')
-const siteMetadata = require('../data/siteMetadata')
-
+const matter = require('gray-matter')
+const site = require('../data/siteMetadata')
 ;(async () => {
-  const prettierConfig = await prettier.resolveConfig('./.prettierrc.js')
-  const pages = await globby([
-    'pages/*.js',
-    'data/blog/**/*.mdx',
-    'data/blog/**/*.md',
-    'public/tags/**/*.xml',
-    '!pages/_*.js',
-    '!pages/api',
+  const routes = new Set([
+    '/',
+    '/pt-br/',
+    '/about/',
+    '/pt-br/about/',
+    '/projects/',
+    '/pt-br/projects/',
+    '/blog/',
+    '/tags/',
+    '/en/tutorials/',
+    '/en/troubleshooting/',
   ])
-
-  const sitemap = `
-        <?xml version="1.0" encoding="UTF-8"?>
-        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-            ${pages
-              .map((page) => {
-                const path = page
-                  .replace('pages/', '/')
-                  .replace('data/blog', '/blog')
-                  .replace('public/', '/')
-                  .replace('.js', '')
-                  .replace('.mdx', '')
-                  .replace('.md', '')
-                  .replace('/feed.xml', '')
-                const route = path === '/index' ? '' : path
-                if (page === `pages/404.js` || page === `pages/blog/[...slug].js`) {
-                  return
-                }
-                return `
-                        <url>
-                            <loc>${siteMetadata.siteUrl}${route}</loc>
-                        </url>
-                    `
-              })
-              .join('')}
-        </urlset>
-    `
-
-  const formatted = prettier.format(sitemap, {
-    ...prettierConfig,
-    parser: 'html',
-  })
-
-  // eslint-disable-next-line no-sync
-  fs.writeFileSync('public/sitemap.xml', formatted)
-})()
+  const posts = await globby(['data/blog/**/*.{md,mdx}', 'data/guides/**/*.{md,mdx}'])
+  const tags = new Set()
+  let legacyCount = 0
+  for (const file of posts) {
+    const { data } = matter(fs.readFileSync(file, 'utf8'))
+    if (data.draft === true) continue
+    const route = file
+      .replace(/^data\/blog\//, '/blog/')
+      .replace(/^data\/guides\//, '/en/')
+      .replace(/\.mdx?$/, '/')
+    routes.add(route)
+    if (file.startsWith('data/blog/')) legacyCount++
+  }
+  for (let n = 2; n <= Math.ceil(legacyCount / 5); n++) routes.add('/blog/page/' + n + '/')
+  for (const file of await globby('public/tags/**/feed.xml'))
+    tags.add('/' + path.dirname(file).replace(/^public\//, '') + '/')
+  tags.forEach((route) => routes.add(route))
+  const xml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    [...routes]
+      .sort()
+      .map((route) => '  <url><loc>' + site.siteUrl + route.replace(/&/g, '&amp;') + '</loc></url>')
+      .join('\n') +
+    '\n</urlset>\n'
+  fs.writeFileSync('public/sitemap.xml', xml)
+  if (fs.existsSync('out')) fs.writeFileSync('out/sitemap.xml', xml)
+})().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})
