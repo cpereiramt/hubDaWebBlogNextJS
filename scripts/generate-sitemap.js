@@ -9,6 +9,8 @@ const site = require('../data/siteMetadata')
     '/pt-br/',
     '/about/',
     '/pt-br/about/',
+    '/privacy/',
+    '/pt-br/privacy/',
     '/projects/',
     '/pt-br/projects/',
     '/blog/',
