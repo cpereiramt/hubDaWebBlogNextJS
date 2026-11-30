@@ -1,0 +1,45 @@
+name: Collect private analytics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_run:
+    workflows: ['CD']
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hubdaweb-analytics
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      vars.METRICS_ENABLED == 'true' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'master'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node --test tests/analytics/collect.test.cjs
+      - name: Collect aggregate metrics into private spreadsheet
+        env:
+          GOOGLE_ANALYTICS_CREDENTIALS: ${{ secrets.GOOGLE_ANALYTICS_CREDENTIALS }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          METRICS_SHEET_ID: ${{ secrets.METRICS_SHEET_ID }}
+        run: node scripts/analytics/collect.cjs
