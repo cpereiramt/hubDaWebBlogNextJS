@@ -3,6 +3,7 @@ const path = require('path')
 const globby = require('globby')
 const matter = require('gray-matter')
 const site = require('../data/siteMetadata')
+const { tools } = require('../lib/tools/catalog.cjs')
 ;(async () => {
   const routes = new Set([
     '/',
@@ -17,6 +18,8 @@ const site = require('../data/siteMetadata')
     '/tags/',
     '/en/tutorials/',
     '/en/troubleshooting/',
+    '/en/tools/',
+    ...tools.map(({ slug }) => '/en/tools/' + slug + '/'),
   ])
   const posts = await globby(['data/blog/**/*.{md,mdx}', 'data/guides/**/*.{md,mdx}'])
   const tags = new Set()

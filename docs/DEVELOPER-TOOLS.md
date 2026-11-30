@@ -1,0 +1,15 @@
+# Developer Tools — ADR 006 / MVP
+
+Routes: /en/tools/, /en/tools/json-formatter/, /en/tools/base64-encoder-decoder/, /en/tools/unix-timestamp-converter/. Static Pages Router paths use lib/tools/catalog.cjs; React state handles interaction after hydration. Pure transforms have no API calls, persistence or new dependencies. The catalog drives sitemap and export checks. Three companion guides live in data/guides/tutorials.
+
+## Privacy and deployment
+
+Tool routes omit analytics and AdSense scripts from the initial document and app. CustomLink uses a normal document navigation across the tools boundary, preventing scripts previously loaded on blog pages from being retained in the tools document. No usage events are sent in this MVP; page-level analytics and monetization require separate privacy review. Browser extensions and hosting request logs are outside this guarantee. Never put input in URLs, logs, telemetry or storage. No AWS or credential changes.
+
+## Reproduce locally
+
+Use Node 22: npm ci; node --test tests/tools/transform.test.cjs; npm run dev. Open /en/tools/; test examples, invalid input, mode selection, clear/copy, keyboard and mobile layout. Run npm run build-static and node scripts/check-static-routes.js. Check DevTools Network with synthetic input and navigate from a blog page; verify no ad/analytics scripts run on tools. Do not use real secrets in tests.
+
+## Limitations and next phases
+
+JSON parse/stringify is not lossless. Base64 supports UTF-8 text only. Timestamp units are explicit and ISO dates require offsets. Inputs are bounded. Remaining roadmap: JWT decoder, URL encoder/decoder, cron explainer, worker-isolated regex tester, dialect-aware SQL formatter, Docker Compose and GitHub Actions generators, Java version comparator. Add after MVP review. Do not claim demand or security beyond evidence.

@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: node --test tests/analytics/collect.test.cjs
+      - run: node --test tests/analytics/collect.test.cjs tests/tools/transform.test.cjs
       - run: npm ci
       - name: Test editorial gate
         run: node --test tests/editorial/quality-gate.test.cjs
