@@ -126,4 +126,4 @@ function main(base) {
 if (require.main === module) {
   try { main(process.argv[2]) } catch (error) { console.error(error.message); process.exitCode = 1 }
 }
-module.exports = { evaluate, sha256, weights, shingles, similarity }
+module.exports = { evaluate, sha256, weights, shingles, similarity, guidePattern }

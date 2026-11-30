@@ -1,6 +1,6 @@
 # Developer Tools — ADR 006 / MVP
 
-Routes: /en/tools/, /en/tools/json-formatter/, /en/tools/base64-encoder-decoder/, /en/tools/unix-timestamp-converter/. Static Pages Router paths use lib/tools/catalog.cjs; React state handles interaction after hydration. Pure transforms have no API calls, persistence or new dependencies. The catalog drives sitemap and export checks. Three companion guides live in data/guides/tutorials.
+Routes: /en/tools/, /en/tools/json-formatter/, /en/tools/base64-encoder-decoder/, /en/tools/unix-timestamp-converter/. Static Pages Router paths use lib/tools/catalog.cjs; React state handles interaction after hydration. Pure transforms have no API calls, persistence or new dependencies. The catalog drives sitemap and export checks. Three companion guides live in data/tools/tutorials. Their existing public URLs are preserved; they are excluded from editorial listings and RSS, and validated by the guide validator and static route checks rather than editorial scoring.
 
 ## Privacy and deployment
 
