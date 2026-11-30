@@ -23,6 +23,9 @@ export default function Footer() {
           <div>{` • `}</div>
           <Link href={isPortuguese ? '/pt-br/' : '/'}>{siteMetadata.title}</Link>
         </div>
+        <div className="mb-2 text-sm text-gray-500 dark:text-gray-400">
+          <Link href={isPortuguese ? '/pt-br/privacy/' : '/privacy/'}>{t.privacy}</Link>
+        </div>
         <div className="mb-8 text-sm text-gray-500 dark:text-gray-400">
           <Link href="https://github.com/timlrx/tailwind-nextjs-starter-blog">{t.themeCredit}</Link>
         </div>

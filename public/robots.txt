@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hubdaweb.com.br/sitemap.xml
