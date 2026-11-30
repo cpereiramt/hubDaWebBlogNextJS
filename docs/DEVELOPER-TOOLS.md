@@ -17,3 +17,7 @@ JSON parse/stringify is not lossless. Base64 supports UTF-8 text only. Timestamp
 ## Phase 2: conversion and diagnostics
 
 Adds JWT decoding (never signature verification), URL component/form conversion, and numeric five-field cron explanation. All remain local. Regex, SQL, Compose, Actions and Java comparison remain pending. Cron output describes allowed field values, not next execution times.
+
+## Phase 3: remaining roadmap
+
+Adds worker-isolated JavaScript regex, conservative PostgreSQL/MySQL SELECT formatting, single-service Compose and Node/Maven CI templates, and curated Java release comparison. These are bounded MVPs, not full parsers or deployment services. Regex uses a same-origin static worker with a one-second timeout. No input telemetry or new dependencies. Review CI and browser behavior before release.
