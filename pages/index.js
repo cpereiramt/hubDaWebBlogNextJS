@@ -30,6 +30,9 @@ export default function Home({ posts }) {
           <Link href="/en/troubleshooting/" className="text-primary-500 font-semibold">
             {t.troubleshooting} →
           </Link>
+          <Link href="/en/tools/" className="text-primary-500 font-semibold">
+            {t.tools} →
+          </Link>
           <Link href="/blog/" lang="pt-BR" className="text-primary-500 font-semibold">
             {t.archive} →
           </Link>

@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: node --test tests/analytics/collect.test.cjs
+      - run: node --test tests/analytics/collect.test.cjs tests/tools/transform.test.cjs
       - run: npm ci
       - run: npm run build-static
       - run: node scripts/check-static-routes.js

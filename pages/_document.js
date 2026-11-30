@@ -1,16 +1,18 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document'
 import { localeForPath } from '@/lib/i18n'
+import catalog from '@/lib/tools/catalog.cjs'
 
 class MyDocument extends Document {
   render() {
+    const isTool = catalog.isToolsPath(this.props.__NEXT_DATA__.page)
     return (
       <Html lang={localeForPath(this.props.__NEXT_DATA__.page)}>
         <Head>
-          <script
+          {!isTool && <script
             async
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1673096642606467"
             crossOrigin="anonymous"
-          ></script>
+          ></script>}
           <link rel="apple-touch-icon" sizes="76x76" href="/static/favicons/apple-touch-icon.png" />
           <link
             rel="icon"
