@@ -13,15 +13,20 @@ const MobileNav = () => {
     setOpen(false)
   }, [asPath])
 
-  const onKeyDown = (event) => {
-    if (event.key === 'Escape' && open) {
-      setOpen(false)
-      buttonRef.current?.focus()
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        buttonRef.current?.focus()
+      }
     }
-  }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   return (
-    <div className="relative lg:hidden" onKeyDown={onKeyDown}>
+    <div className="relative lg:hidden">
       <button
         ref={buttonRef}
         type="button"
