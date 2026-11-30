@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "3b3fb8456cafbdd1b1d82f4c267839c921af2f0383ca69594721e140134acf7c",
+  "reviewer": "ChatGPT separate editorial review pass (same assistant; not independent human review)",
+  "reviewedAt": "2026-11-30T14:47:00.643Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 27,
+      "evidence": "Checked WSL version, global and per-guest settings, restart and VPN caveats against Microsoft documentation; Windows execution absent. Reviewed command syntax and backup failure handling."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Specific WSL 2 DNS failure intent; title, slug and summary aligned."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Differential diagnosis, reversible changes, verification and rollback; explicit proxy and managed-network caveats."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "No existing editorial guides in master or open PRs; original diagnostic decision sequence distinct from tool documentation."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Numbered sections and shell-specific fences; technical language suitable for developers."
+    },
+    "references": {
+      "score": 4,
+      "evidence": "Three Microsoft documentation pages consulted; general Linux and curl syntax reviewed but not independently executed."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Troubleshooting category route exists in Pages Router and static route checks."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/troubleshooting",
+      "evidence": "Version information, escalation and troubleshooting context."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/networking",
+      "evidence": "DNS tunneling and mirrored networking VPN compatibility."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/wsl-config",
+      "evidence": "Global versus per-distribution configuration and shutdown scope."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "WSL configuration and commands checked against Microsoft Learn; Linux and PowerShell snippets inspected for syntax and reversible scope. No Windows machine, VPN or live command execution available."
+  }
+}
