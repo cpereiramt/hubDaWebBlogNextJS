@@ -21,7 +21,11 @@ const { tools } = require('../lib/tools/catalog.cjs')
     '/en/tools/',
     ...tools.map(({ slug }) => '/en/tools/' + slug + '/'),
   ])
-  const posts = await globby(['data/blog/**/*.{md,mdx}', 'data/guides/**/*.{md,mdx}', 'data/tools/**/*.{md,mdx}'])
+  const posts = await globby([
+    'data/blog/**/*.{md,mdx}',
+    'data/guides/**/*.{md,mdx}',
+    'data/tools/**/*.{md,mdx}',
+  ])
   const tags = new Set()
   let legacyCount = 0
   for (const file of posts) {
