@@ -3,11 +3,20 @@ import { PageSeo } from '@/components/SEO'
 import Link from '@/components/Link'
 import catalog from '@/lib/tools/catalog.cjs'
 import transforms from '@/lib/tools/transform.cjs'
+import additional from '@/lib/tools/additional.cjs'
 
 const field =
   'block w-full mt-2 border rounded-md p-3 bg-white dark:bg-gray-800 dark:border-gray-600'
 const button = 'px-4 py-2 border rounded-md font-semibold hover:underline dark:border-gray-600'
 const options = {
+  'jwt-decoder': [['decode', 'Decode (unverified)']],
+  'url-encoder-decoder': [
+    ['encode', 'Encode component'],
+    ['decode', 'Decode component'],
+    ['form-encode', 'Encode form value'],
+    ['form-decode', 'Decode form value'],
+  ],
+  'cron-explainer': [['explain', 'Explain schedule']],
   'json-formatter': [
     ['format', 'Format'],
     ['minify', 'Minify'],
@@ -57,6 +66,9 @@ export default function ToolPage({ tool }) {
             ? transforms.encodeBase64(input, variant)
             : transforms.decodeBase64(input, variant)
         )
+      else if (tool.slug === 'jwt-decoder') setOutput(additional.decodeJwt(input))
+      else if (tool.slug === 'url-encoder-decoder') setOutput(additional.urlTransform(input, mode))
+      else if (tool.slug === 'cron-explainer') setOutput(additional.explainCron(input))
       else {
         const result = transforms.convertTimestamp(input, mode, zone)
         setOutput(
@@ -82,6 +94,10 @@ export default function ToolPage({ tool }) {
         ? '1700000000000'
         : isTimestamp && mode === 'iso'
         ? '2023-11-14T22:13:20Z'
+        : tool.slug === 'url-encoder-decoder' && mode === 'decode'
+        ? additional.urlTransform(tool.example, 'encode')
+        : tool.slug === 'url-encoder-decoder' && mode === 'form-decode'
+        ? additional.urlTransform(tool.example, 'form-encode')
         : tool.example
     )
   }
