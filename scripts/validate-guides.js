@@ -6,8 +6,8 @@ const { tools } = require('../lib/tools/catalog.cjs')
   const files = await globby(['data/guides/**/*.{md,mdx}', 'data/tools/**/*.{md,mdx}'])
   const errors = []
   const toolPaths = new Set(tools.map(({ guide }) => `data/tools/tutorials/${guide}.md`))
-  for (const file of toolPaths) if (!files.includes(file))
-    errors.push(file + ': missing tool documentation')
+  for (const file of toolPaths)
+    if (!files.includes(file)) errors.push(file + ': missing tool documentation')
   for (const file of files) {
     const { data, content } = matter(fs.readFileSync(file, 'utf8'))
     const match = /^data\/(?:guides|tools)\/(tutorials|troubleshooting)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/.exec(
