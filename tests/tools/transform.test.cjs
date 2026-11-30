@@ -42,9 +42,27 @@ test('rejects invalid date, offset, zone, fractional and out-of-range input', ()
   assert.throws(() => convertTimestamp('0', 'seconds', 'Invalid/Zone'))
 })
 test('catalog and tools boundary', () => {
-  assert.equal(tools.length, 3)
-  assert.equal(new Set(tools.map(t => t.slug)).size, 3)
+  assert.equal(tools.length, 6)
+  assert.equal(new Set(tools.map(t => t.slug)).size, 6)
   assert.equal(isToolsPath('/en/tools/json-formatter/'), true)
   assert.equal(isToolsPath('/en/tools?foo=1'), true)
   assert.equal(isToolsPath('/en/toolsmith'), false)
+})
+
+const { decodeJwt, urlTransform, explainCron } = require('../../lib/tools/additional.cjs')
+test('JWT inspection never asserts verification', () => {
+  const result = JSON.parse(decodeJwt('eyJhbGciOiJub25lIn0.eyJzdWIiOiJleGFtcGxlIn0.'))
+  assert.equal(result.payload.sub, 'example')
+  assert.match(result.warning, /UNVERIFIED/)
+  assert.throws(() => decodeJwt('a.b'))
+})
+test('URL component and form round trips', () => {
+  for (const [encode, decode] of [['encode','decode'],['form-encode','form-decode']]) {
+    assert.equal(urlTransform(urlTransform('café + &',encode),decode),'café + &')
+  }
+  assert.throws(() => urlTransform('%ZZ','decode'))
+})
+test('cron field validation and steps', () => {
+  assert.match(explainCron('*/15 9-17 * * 1-5'), /Minute: 0, 15, 30, 45/)
+  for (const value of ['* * * *','60 * * * *','*/0 * * * *','* * * * MON']) assert.throws(() => explainCron(value))
 })

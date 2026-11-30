@@ -13,3 +13,7 @@ Use Node 22: npm ci; node --test tests/tools/transform.test.cjs; npm run dev. Op
 ## Limitations and next phases
 
 JSON parse/stringify is not lossless. Base64 supports UTF-8 text only. Timestamp units are explicit and ISO dates require offsets. Inputs are bounded. Remaining roadmap: JWT decoder, URL encoder/decoder, cron explainer, worker-isolated regex tester, dialect-aware SQL formatter, Docker Compose and GitHub Actions generators, Java version comparator. Add after MVP review. Do not claim demand or security beyond evidence.
+
+## Phase 2: conversion and diagnostics
+
+Adds JWT decoding (never signature verification), URL component/form conversion, and numeric five-field cron explanation. All remain local. Regex, SQL, Compose, Actions and Java comparison remain pending. Cron output describes allowed field values, not next execution times.
