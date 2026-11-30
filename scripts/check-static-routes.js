@@ -28,7 +28,13 @@ for (const route of ['/en/tools/', ...tools.map(({ slug }) => '/en/tools/' + slu
   const html = fs.readFileSync('out' + route + 'index.html', 'utf8')
   assert(sitemap.includes(site.siteUrl + route + '</loc>'), 'Missing sitemap entry: ' + route)
   assert(html.includes(site.siteUrl + route + '"'), 'Missing canonical URL: ' + route)
-  assert(!html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'), 'Unexpected ad script: ' + route)
-  assert(!html.includes('www.googletagmanager.com/gtag/js'), 'Unexpected analytics script: ' + route)
+  assert(
+    !html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),
+    'Unexpected ad script: ' + route
+  )
+  assert(
+    !html.includes('www.googletagmanager.com/gtag/js'),
+    'Unexpected analytics script: ' + route
+  )
 }
 console.log('Static route checks passed')
