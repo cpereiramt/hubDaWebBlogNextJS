@@ -13,7 +13,10 @@ const LayoutWrapper = ({ children }) => {
   const headerNavLinks = navigation(locale)
   return (
     <SectionContainer>
-      <div className="flex flex-col justify-between h-screen">
+      <div className="flex flex-col justify-between min-h-screen">
+        <a href="#main-content" className="skip-link">
+          {t.skipToContent}
+        </a>
         <header className="flex items-center justify-between py-10">
           <div>
             <Link href={isPortuguese ? '/pt-br/' : '/'} aria-label="Hub da Web">
@@ -53,7 +56,9 @@ const LayoutWrapper = ({ children }) => {
             <MobileNav />
           </div>
         </header>
-        <main className="mb-auto">{children}</main>
+        <main id="main-content" tabIndex={-1} className="mb-auto">
+          {children}
+        </main>
         <Footer />
       </div>
     </SectionContainer>
