@@ -9,7 +9,11 @@ function canonicalPath(path) {
 }
 
 function seoInfo(router) {
-  return { canonical: siteMetadata.siteUrl + canonicalPath(router.asPath), locale: localeForPath(router.pathname), equivalents: equivalentPages(router.pathname) }
+  return {
+    canonical: siteMetadata.siteUrl + canonicalPath(router.asPath),
+    locale: localeForPath(router.pathname),
+    equivalents: equivalentPages(router.pathname),
+  }
 }
 
 export const PageSeo = ({ title, description }) => {
@@ -19,11 +23,15 @@ export const PageSeo = ({ title, description }) => {
     <Head>
       <title>{`${title}`}</title>
       <meta name="robots" content="follow, index" />
-      <meta property="og:locale" content={locale.replace("-", "_")} />
+      <meta property="og:locale" content={locale.replace('-', '_')} />
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
-      {equivalents && <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl + equivalents.en} />}
-      {equivalents && <link rel="alternate" hrefLang="pt-BR" href={siteMetadata.siteUrl + equivalents.pt} />}
+      {equivalents && (
+        <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl + equivalents.en} />
+      )}
+      {equivalents && (
+        <link rel="alternate" hrefLang="pt-BR" href={siteMetadata.siteUrl + equivalents.pt} />
+      )}
       <meta property="og:url" content={canonical} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={siteMetadata.title} />
@@ -46,11 +54,15 @@ export const TagSeo = ({ title, description }) => {
     <Head>
       <title>{`${title}`}</title>
       <meta name="robots" content="follow, index" />
-      <meta property="og:locale" content={locale.replace("-", "_")} />
+      <meta property="og:locale" content={locale.replace('-', '_')} />
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
-      {equivalents && <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl + equivalents.en} />}
-      {equivalents && <link rel="alternate" hrefLang="pt-BR" href={siteMetadata.siteUrl + equivalents.pt} />}
+      {equivalents && (
+        <link rel="alternate" hrefLang="en" href={siteMetadata.siteUrl + equivalents.en} />
+      )}
+      {equivalents && (
+        <link rel="alternate" hrefLang="pt-BR" href={siteMetadata.siteUrl + equivalents.pt} />
+      )}
       <meta property="og:url" content={canonical} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={siteMetadata.title} />
@@ -135,7 +147,7 @@ export const BlogSeo = ({ authorDetails, title, summary, date, lastmod, url, ima
       <Head>
         <title>{`${title}`}</title>
         <meta name="robots" content="follow, index" />
-      <meta property="og:locale" content={locale.replace("-", "_")} />
+        <meta property="og:locale" content={locale.replace('-', '_')} />
         <meta name="description" content={summary} />
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="article" />

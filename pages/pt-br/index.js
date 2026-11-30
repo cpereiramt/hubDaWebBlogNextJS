@@ -14,9 +14,13 @@ export default function PortugueseHome({ posts }) {
     <>
       <PageSeo title="Hub da Web | Tutoriais de tecnologia" description={t.description} />
       <div className="pt-6 pb-8 space-y-4">
-        <h1 className="text-4xl font-extrabold tracking-tight md:text-6xl">Resolva problemas reais de tecnologia.</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight md:text-6xl">
+          Resolva problemas reais de tecnologia.
+        </h1>
         <p className="text-lg text-gray-500 dark:text-gray-400">{t.description}</p>
-        <Link href="/blog/" className="text-primary-500 font-semibold">{t.all} →</Link>
+        <Link href="/blog/" className="text-primary-500 font-semibold">
+          {t.all} →
+        </Link>
       </div>
       <ListLayout posts={posts} title={t.latest} />
     </>

@@ -10,7 +10,9 @@ import LayoutWrapper from '@/components/LayoutWrapper'
 
 export default function App({ Component, pageProps }) {
   const { locale } = useI18n()
-  useEffect(() => { document.documentElement.lang = locale }, [locale])
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
   return (
     <ThemeProvider attribute="class">
       <Head>

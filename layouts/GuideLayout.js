@@ -14,16 +14,22 @@ export default function GuideLayout({ frontMatter, category, toc = [], children 
       <BlogSeo {...frontMatter} url={siteMetadata.siteUrl + '/en/' + slug + '/'} />
       <article>
         <header className="pt-6 pb-8 space-y-4 border-b dark:border-gray-700">
-          <Link href={'/en/' + category + '/'} className="text-primary-500">{t[category]}</Link>
+          <Link href={'/en/' + category + '/'} className="text-primary-500">
+            {t[category]}
+          </Link>
           <PageTitle>{title}</PageTitle>
-          <p className="text-sm text-gray-500">{t.published}: <time dateTime={date}>{formatDate(date, locale)}</time></p>
+          <p className="text-sm text-gray-500">
+            {t.published}: <time dateTime={date}>{formatDate(date, locale)}</time>
+          </p>
           <p className="text-gray-500">{tags.join(' · ')}</p>
         </header>
         <div className="pt-8 pb-8 prose dark:prose-dark max-w-none">
           {toc.length > 0 && <TOCInline toc={toc} asDisclosure />}
           {children}
         </div>
-        <Link href={'/en/' + category + '/'} className="text-primary-500">← {t.back}</Link>
+        <Link href={'/en/' + category + '/'} className="text-primary-500">
+          ← {t.back}
+        </Link>
       </article>
     </>
   )

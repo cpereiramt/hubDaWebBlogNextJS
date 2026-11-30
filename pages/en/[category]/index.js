@@ -4,11 +4,16 @@ import ListLayout from '@/layouts/ListLayout'
 import { useI18n } from '@/lib/i18n'
 
 export async function getStaticPaths() {
-  return { paths: ['tutorials', 'troubleshooting'].map(category => ({ params: { category } })), fallback: false }
+  return {
+    paths: ['tutorials', 'troubleshooting'].map((category) => ({ params: { category } })),
+    fallback: false,
+  }
 }
 
 export async function getStaticProps({ params }) {
-  const posts = (await getAllFilesFrontMatter('guides')).filter(post => post.slug.startsWith(params.category + '/'))
+  const posts = (await getAllFilesFrontMatter('guides')).filter((post) =>
+    post.slug.startsWith(params.category + '/')
+  )
   return { props: { posts, category: params.category } }
 }
 
