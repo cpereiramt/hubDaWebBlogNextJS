@@ -60,7 +60,7 @@ function evaluate(raw, review) {
       errors.push('Invalid criterion: ' + key + ' (0–' + max + ' and evidence required)')
     } else score += criterion.score
   }
-  if (review.criteria && Object.keys(review.criteria).some((key) => !(key in weights))) errors.push('Unknown review criterion')
+  if (review.criteria && Object.keys(review.criteria).some((key) => !Object.hasOwn(weights, key))) errors.push('Unknown review criterion')
   if (!Array.isArray(review.blockers) || review.blockers.length) errors.push('Review must declare an empty blockers array')
   if (!Array.isArray(review.sources) || !review.sources.length ||
       !review.sources.every((source) => source && isHttps(source.url) &&
@@ -115,6 +115,7 @@ function main(base) {
         }
       }
     }
+    if (result.errors.some((error) => error.startsWith('Near-duplicate'))) result.status = 'blocked'
     console.log(JSON.stringify({ file, ...result }))
     if (result.errors.length) failed = true
   }
