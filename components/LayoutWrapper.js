@@ -1,5 +1,6 @@
 import siteMetadata from '@/data/siteMetadata'
-import headerNavLinks from '@/data/headerNavLinks'
+import { useI18n, navigation } from '@/lib/i18n'
+import LanguageSwitch from './LanguageSwitch'
 import Link from './Link'
 import SectionContainer from './SectionContainer'
 import Footer from './Footer'
@@ -8,17 +9,19 @@ import ThemeSwitch from './ThemeSwitch'
 import Image from 'next/image'
 
 const LayoutWrapper = ({ children }) => {
+  const { locale, t, isPortuguese } = useI18n()
+  const headerNavLinks = navigation(locale)
   return (
     <SectionContainer>
       <div className="flex flex-col justify-between h-screen">
         <header className="flex items-center justify-between py-10">
           <div>
-            <Link href="/" aria-label="Tailwind CSS Blog">
+            <Link href={isPortuguese ? "/pt-br/" : "/"} aria-label="Hub da Web">
               <div className="flex items-center justify-between">
                 <div className="mr-3">
                   <Image
                     src={'/static/images/logo_hubdaweb_blog.png'}
-                    alt="Logo do Site"
+                    alt={t.logo}
                     width="100"
                     height="100"
                   />
@@ -34,7 +37,7 @@ const LayoutWrapper = ({ children }) => {
             </Link>
           </div>
           <div className="flex items-center text-base leading-5">
-            <div className="hidden sm:block">
+            <div className="hidden lg:block">
               {headerNavLinks.map((link) => (
                 <Link
                   key={link.title}
@@ -45,6 +48,7 @@ const LayoutWrapper = ({ children }) => {
                 </Link>
               ))}
             </div>
+            <LanguageSwitch />
             <ThemeSwitch />
             <MobileNav />
           </div>

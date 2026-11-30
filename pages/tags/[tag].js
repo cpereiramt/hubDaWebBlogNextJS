@@ -45,7 +45,7 @@ export default function Tag({ posts, tag }) {
     <>
       <TagSeo
         title={`${tag} - ${siteMetadata.title}`}
-        description={`${tag} tags - ${siteMetadata.title}`}
+        description={`Artigos sobre ${tag} - ${siteMetadata.title}`}
       />
       <ListLayout posts={posts} title={title} />
     </>

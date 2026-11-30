@@ -1,18 +1,18 @@
 import siteMetadata from '@/data/siteMetadata'
 import projectsData from '@/data/projectsData'
-import Image from 'next/image'
-import Link from '@/components/Link'
+import { useI18n } from '@/lib/i18n'
 import Card from '@/components/Card'
 import { PageSeo } from '@/components/SEO'
 
 export default function Projects() {
+  const { t, isPortuguese } = useI18n()
   return (
     <>
-      <PageSeo title={`Projetos - ${siteMetadata.author}`} description={siteMetadata.description} />
+      <PageSeo title={`${t.projects} - ${siteMetadata.author}`} description={t.description} />
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
         <div className="pt-6 pb-8 space-y-2 md:space-y-5">
           <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-            Projetos
+            {t.projects}
           </h1>
           <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
             {/* Showcase your projects with a hero image (16 x 9) */}
@@ -24,7 +24,7 @@ export default function Projects() {
               <Card
                 key={d.title}
                 title={d.title}
-                description={d.description}
+                description={isPortuguese ? d.description : d.descriptionEn}
                 imgSrc={d.imgSrc}
                 href={d.href}
               />

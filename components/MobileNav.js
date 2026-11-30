@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import Link from './Link'
-import headerNavLinks from '@/data/headerNavLinks'
+import { useI18n, navigation } from '@/lib/i18n'
 
 const MobileNav = () => {
+  const { locale, t } = useI18n()
+  const headerNavLinks = navigation(locale)
   const [navShow, setNavShow] = useState(false)
 
   const onToggleNav = () => {
@@ -18,11 +20,12 @@ const MobileNav = () => {
   }
 
   return (
-    <div className="sm:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         className="w-8 h-8 ml-1 mr-1 rounded"
-        aria-label="Toggle Menu"
+        aria-label={t.menu}
+        aria-expanded={navShow}
         onClick={onToggleNav}
       >
         <svg
@@ -53,7 +56,7 @@ const MobileNav = () => {
       >
         <button
           type="button"
-          aria-label="toggle modal"
+          aria-label={t.close}
           className="fixed w-full h-full cursor-auto focus:outline-none"
           onClick={onToggleNav}
         ></button>

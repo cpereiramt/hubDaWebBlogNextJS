@@ -1,6 +1,8 @@
 import { useState, useRef } from 'react'
+import { useI18n } from '@/lib/i18n'
 
 const Pre = (props) => {
+  const { t } = useI18n()
   const textInput = useRef(null)
   const [hovered, setHovered] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -24,7 +26,7 @@ const Pre = (props) => {
     <div ref={textInput} onMouseEnter={onEnter} onMouseLeave={onExit} className="relative">
       {hovered && (
         <button
-          aria-label="Copy code"
+          aria-label={t.copy}
           type="button"
           className={`absolute right-2 top-2 w-8 h-8 p-1 rounded border-2 bg-gray-700 dark:bg-gray-800 ${
             copied

@@ -1,24 +1,26 @@
 import SocialIcon from '@/components/social-icons'
 import Image from 'next/image'
 import { PageSeo } from '@/components/SEO'
+import { useI18n } from '@/lib/i18n'
 
 export default function AuthorLayout({ children, frontMatter }) {
+  const { t } = useI18n()
   const { name, avatar, occupation, company, email, twitter, linkedin, github } = frontMatter
 
   return (
     <>
-      <PageSeo title={`Sobre Mim - ${name}`} description={`Sobre Mim - ${name}`} />
+      <PageSeo title={`${t.about} - ${name}`} description={`${t.about} - ${name}`} />
       <div className="divide-y">
         <div className="pt-6 pb-8 space-y-2 md:space-y-5">
           <h1 className="text-3xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-            Sobre Mim
+            {t.about}
           </h1>
         </div>
         <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:gap-x-8 xl:space-y-0">
           <div className="flex flex-col items-center pt-8 space-x-2">
             <Image
               src={avatar}
-              alt="avatar"
+              alt={t.avatar}
               width="320"
               height="480"
               className="w-90 h-90 rounded-full"

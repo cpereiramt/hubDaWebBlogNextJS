@@ -1,3 +1,5 @@
+import { useI18n } from '@/lib/i18n'
+
 /**
  * @typedef TocHeading
  * @prop {string} value
@@ -28,6 +30,7 @@ const TOCInline = ({
   asDisclosure = false,
   exclude = '',
 }) => {
+  const { t } = useI18n()
   const re = Array.isArray(exclude)
     ? new RegExp('^(' + exclude.join('|') + ')$', 'i')
     : new RegExp('^(' + exclude + ')$', 'i')
@@ -51,7 +54,7 @@ const TOCInline = ({
     <>
       {asDisclosure ? (
         <details open>
-          <summary className="pt-2 pb-2 ml-6 text-xl font-bold">Table of Contents</summary>
+          <summary className="pt-2 pb-2 ml-6 text-xl font-bold">{t.toc}</summary>
           <div className="ml-6">{tocList}</div>
         </details>
       ) : (

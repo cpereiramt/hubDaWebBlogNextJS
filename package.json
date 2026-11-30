@@ -11,8 +11,9 @@
     "lint": "next lint --fix --dir pages --dir components --dir lib --dir layouts --dir scripts",
     "prepare": "husky install",
     "out": "next build && next export",
-    "build-static": "next build && next export && npm run build-static-repair-index",
-    "build-static-repair-index": "replace-in-files --string \"/_next/static\" --replacement \"./_next/static\" out/index.html"
+    "build-static": "npm run validate:guides && next build && next export && npm run build-static-repair-index && node scripts/generate-sitemap",
+    "build-static-repair-index": "replace-in-files --string \"/_next/static\" --replacement \"./_next/static\" out/index.html",
+    "validate:guides": "node scripts/validate-guides.js"
   },
   "dependencies": {
     "@tailwindcss/forms": "^0.3.2",

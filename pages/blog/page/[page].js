@@ -44,7 +44,7 @@ export async function getStaticProps(context) {
 export default function PostPage({ posts, initialDisplayPosts, pagination }) {
   return (
     <>
-      <PageSeo title={siteMetadata.title} description={siteMetadata.description} />
+      <PageSeo title={siteMetadata.title} description="Tutoriais e artigos de desenvolvimento de software" />
       <ListLayout
         posts={posts}
         initialDisplayPosts={initialDisplayPosts}
