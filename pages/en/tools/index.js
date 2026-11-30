@@ -7,7 +7,7 @@ export default function ToolsIndex() {
     <>
       <PageSeo
         title="Free Developer Tools | Hub da Web"
-        description="Free browser-based utilities for JSON, Base64, timestamps, JWT, URL encoding and cron."
+        description="Free local developer utilities for encoding, regex, SQL, CI and more."
       />
       <section className="py-8 space-y-6">
         <h1 className="text-4xl font-extrabold tracking-tight">Developer Tools</h1>

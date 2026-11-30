@@ -42,8 +42,8 @@ test('rejects invalid date, offset, zone, fractional and out-of-range input', ()
   assert.throws(() => convertTimestamp('0', 'seconds', 'Invalid/Zone'))
 })
 test('catalog and tools boundary', () => {
-  assert.equal(tools.length, 6)
-  assert.equal(new Set(tools.map(t => t.slug)).size, 6)
+  assert.equal(tools.length, 11)
+  assert.equal(new Set(tools.map(t => t.slug)).size, 11)
   assert.equal(isToolsPath('/en/tools/json-formatter/'), true)
   assert.equal(isToolsPath('/en/tools?foo=1'), true)
   assert.equal(isToolsPath('/en/toolsmith'), false)
@@ -65,4 +65,22 @@ test('URL component and form round trips', () => {
 test('cron field validation and steps', () => {
   assert.match(explainCron('*/15 9-17 * * 1-5'), /Minute: 0, 15, 30, 45/)
   for (const value of ['* * * *','60 * * * *','*/0 * * * *','* * * * MON']) assert.throws(() => explainCron(value))
+})
+
+const { formatSql, compose, workflow, compareJava } = require('../../lib/tools/advanced.cjs')
+test('SQL preserves literals and rejects unsupported syntax', () => {
+  assert.equal(formatSql("select 'from' from t where id=1;", 'postgresql'), "select 'from'\nfrom t\nwhere id=1;")
+  assert.throws(() => formatSql('select * from t; drop table t','mysql'))
+  assert.throws(() => formatSql('select /* comment */ 1','mysql'))
+})
+test('Compose binds loopback and rejects invalid ports', () => {
+  assert.match(compose('{"service":"web","image":"nginx:alpine","hostPort":8080,"containerPort":80}'), /127\.0\.0\.1:8080:80/)
+  assert.throws(() => compose('{"service":"web","image":"nginx","hostPort":0,"containerPort":80}'))
+})
+test('CI templates and Java milestones', () => {
+  assert.match(workflow('master','node'), /npm ci/)
+  assert.match(workflow('main','maven'), /mvn -B verify/)
+  assert.throws(() => workflow('main\nrun: evil','node'))
+  assert.match(compareJava('8, 21'), /Virtual threads/)
+  assert.throws(() => compareJava('8, 99'))
 })

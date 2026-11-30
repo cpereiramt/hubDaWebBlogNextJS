@@ -4,11 +4,23 @@ import Link from '@/components/Link'
 import catalog from '@/lib/tools/catalog.cjs'
 import transforms from '@/lib/tools/transform.cjs'
 import additional from '@/lib/tools/additional.cjs'
+import advanced from '@/lib/tools/advanced.cjs'
 
 const field =
   'block w-full mt-2 border rounded-md p-3 bg-white dark:bg-gray-800 dark:border-gray-600'
 const button = 'px-4 py-2 border rounded-md font-semibold hover:underline dark:border-gray-600'
 const options = {
+  'regex-tester': [['test', 'Test JSON input']],
+  'sql-formatter': [
+    ['postgresql', 'PostgreSQL SELECT'],
+    ['mysql', 'MySQL SELECT'],
+  ],
+  'docker-compose-generator': [['generate', 'Generate service']],
+  'github-actions-generator': [
+    ['node', 'Node.js CI'],
+    ['maven', 'Java Maven CI'],
+  ],
+  'java-version-comparator': [['compare', 'Compare releases']],
   'jwt-decoder': [['decode', 'Decode (unverified)']],
   'url-encoder-decoder': [
     ['encode', 'Encode component'],
@@ -49,6 +61,7 @@ export default function ToolPage({ tool }) {
   const [output, setOutput] = useState(null)
   const [error, setError] = useState('')
   const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
   const isBase64 = tool.slug === 'base64-encoder-decoder'
   const isTimestamp = tool.slug === 'unix-timestamp-converter'
   function resetResult() {
@@ -56,8 +69,9 @@ export default function ToolPage({ tool }) {
     setError('')
     setStatus('')
   }
-  function run() {
+  async function run() {
     resetResult()
+    setBusy(true)
     try {
       if (tool.slug === 'json-formatter') setOutput(transforms.jsonTransform(input, mode))
       else if (isBase64)
@@ -69,6 +83,12 @@ export default function ToolPage({ tool }) {
       else if (tool.slug === 'jwt-decoder') setOutput(additional.decodeJwt(input))
       else if (tool.slug === 'url-encoder-decoder') setOutput(additional.urlTransform(input, mode))
       else if (tool.slug === 'cron-explainer') setOutput(additional.explainCron(input))
+      else if (tool.slug === 'regex-tester') {
+        setOutput(await advanced.testRegex(input))
+      } else if (tool.slug === 'sql-formatter') setOutput(advanced.formatSql(input, mode))
+      else if (tool.slug === 'docker-compose-generator') setOutput(advanced.compose(input))
+      else if (tool.slug === 'github-actions-generator') setOutput(advanced.workflow(input, mode))
+      else if (tool.slug === 'java-version-comparator') setOutput(advanced.compareJava(input))
       else {
         const result = transforms.convertTimestamp(input, mode, zone)
         setOutput(
@@ -83,6 +103,8 @@ export default function ToolPage({ tool }) {
       setStatus('Operation complete.')
     } catch (err) {
       setError(err.message)
+    } finally {
+      setBusy(false)
     }
   }
   function loadExample() {
@@ -122,7 +144,7 @@ export default function ToolPage({ tool }) {
           Local processing only. Inputs are not saved by this tool. Avoid entering secrets on shared
           devices.
         </p>
-        <div className="p-4 space-y-4 border rounded-lg dark:border-gray-700">
+        <fieldset disabled={busy} className="p-4 space-y-4 border rounded-lg dark:border-gray-700">
           <label htmlFor="operation" className="block font-medium">
             Operation
           </label>
@@ -238,7 +260,7 @@ export default function ToolPage({ tool }) {
           <button type="button" className={button} disabled={output === null} onClick={copy}>
             Copy result
           </button>
-        </div>
+        </fieldset>
         <section className="space-y-2">
           <h2 className="text-2xl font-bold">How to use</h2>
           <ol className="pl-6 list-decimal space-y-1">
