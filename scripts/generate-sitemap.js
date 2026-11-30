@@ -21,7 +21,7 @@ const { tools } = require('../lib/tools/catalog.cjs')
     '/en/tools/',
     ...tools.map(({ slug }) => '/en/tools/' + slug + '/'),
   ])
-  const posts = await globby(['data/blog/**/*.{md,mdx}', 'data/guides/**/*.{md,mdx}'])
+  const posts = await globby(['data/blog/**/*.{md,mdx}', 'data/guides/**/*.{md,mdx}', 'data/tools/**/*.{md,mdx}'])
   const tags = new Set()
   let legacyCount = 0
   for (const file of posts) {
@@ -29,7 +29,7 @@ const { tools } = require('../lib/tools/catalog.cjs')
     if (data.draft === true) continue
     const route = file
       .replace(/^data\/blog\//, '/blog/')
-      .replace(/^data\/guides\//, '/en/')
+      .replace(/^data\/(?:guides|tools)\//, '/en/')
       .replace(/\.mdx?$/, '/')
     routes.add(route)
     if (file.startsWith('data/blog/')) legacyCount++

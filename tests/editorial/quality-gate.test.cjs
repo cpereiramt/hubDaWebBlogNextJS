@@ -51,3 +51,10 @@ test('allows unpublished drafts and detects identical prose shingles', () => {
   assert.equal(similarity(shingles('one two three four five six seven'), shingles('one two three four five six seven')), 1)
   assert.equal(similarity(shingles('one two three four five'), shingles('six seven eight nine ten')), 0)
 })
+
+test('editorial gate covers articles but not separately stored tool documentation', () => {
+  const { guidePattern } = require('../../scripts/editorial-quality-gate.cjs')
+  assert.ok(guidePattern.test('data/guides/tutorials/example.md'))
+  assert.ok(guidePattern.test('data/guides/troubleshooting/example.md'))
+  assert.equal(guidePattern.test('data/tools/tutorials/format-and-validate-json.md'), false)
+})
