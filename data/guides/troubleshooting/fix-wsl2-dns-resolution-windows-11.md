@@ -14,7 +14,7 @@ This guide separates DNS failures from routing, proxy and application failures. 
 
 ## 1. Establish the scope before changing anything
 
-Save work in all Linux distributions, including background jobs and containers. You need a normal Windows PowerShell session and a Linux terminal. Administrative access inside Linux is needed only if you edit system configuration. On an employer-managed computer, obtain approval before changing networking settings or updating software.
+Save work in all Linux distributions, including background jobs and containers. You need a normal Windows PowerShell session and a Linux terminal. Administrative access inside Linux is needed for configuration edits and protected backups. On an employer-managed computer, obtain approval before changing networking settings or updating software.
 
 In PowerShell, run:
 
@@ -96,20 +96,20 @@ fi
 ls -l /etc/resolv.conf
 ```
 
-If the distribution intentionally manages DNS through another service, consult that service's configuration before proceeding. The following procedure is for a guest that should use WSL-managed DNS.
+If the distribution intentionally manages DNS through another service, consult that service's configuration before proceeding. The following procedure is for a guest that should use WSL-managed DNS and has an existing resolver file. If the file is missing, inspect the distribution's resolver service and configuration before proceeding.
 
 Back up the existing configuration before editing. Use a new backup directory so repeated troubleshooting does not overwrite the original files:
 
 ```bash
-backup=$(mktemp -d "$HOME/wsl-dns-backup.XXXXXX")
+backup=$(mktemp -d "$HOME/wsl-dns-backup.XXXXXX") || exit 1
 if [ -f /etc/wsl.conf ]; then
-  sudo cp -a /etc/wsl.conf "$backup/"
+  sudo cp -a /etc/wsl.conf "$backup/" || exit 1
 fi
-sudo cp -a /etc/resolv.conf "$backup/"
+sudo cp -a /etc/resolv.conf "$backup/" || exit 1
 printf '%s\n' "$backup"
 ```
 
-Record the printed directory. The resolver backup preserves a symbolic link if present; if its target is separately managed, preserve that target through the relevant service as well. Do not proceed if the backup fails.
+Run this block in a disposable shell because a failed backup exits that shell. Record the printed directory; if you open another shell, set the backup variable to that exact directory before continuing. The resolver backup preserves a symbolic link if present; if its target is separately managed, preserve that target through the relevant service as well. Do not proceed if the backup fails.
 
 Open the configuration using an available editor, for example:
 
