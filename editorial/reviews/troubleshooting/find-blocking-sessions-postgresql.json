@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "f414a867fc89b1f3e496693d2a6bafeb8b36b16e8dbda220fd24b7f7acb62276",
+  "reviewer": "ChatGPT separate editorial review pass (same assistant)",
+  "reviewedAt": "2026-12-01T18:39:23.793Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 27,
+      "evidence": "Checked waiter-to-blocker direction, duplicate suppression, LEFT JOIN for PID zero, and session ordering in the example. No runtime SQL verification."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Title, slug, summary and first diagnostic steps target finding current PostgreSQL blockers."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Includes read-only triage, queue interpretation, incident recovery checks and an isolated three-connection exercise with cleanup."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Master contains a WSL DNS guide and separate tool references, with no guide on PostgreSQL lock waits. No open PR had overlapping intent."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Numbered workflow and session names identify where to run each query and how to read the result."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Four version-pinned PostgreSQL documentation sections were checked and linked."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Confirmed the SELECT formatter guide exists and its route is covered by the static route check."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://www.postgresql.org/docs/18/functions-info.html",
+      "evidence": "Confirmed direct blocker, queue predecessor, prepared-transaction PID zero, duplicate parallel PIDs and sampling cost."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/18/monitoring-stats.html",
+      "evidence": "Confirmed activity states, visibility, snapshot behavior and Lock wait classifications."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+      "evidence": "Confirmed that conflicting row writers wait for transaction end while a plain read can proceed, and checked DDL lock conflict context."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/18/runtime-config-client.html",
+      "evidence": "Confirmed per-lock-acquisition timeout and interaction with statement_timeout."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "Reviewed PostgreSQL 18 catalog columns, locking semantics and SQL statements against official documentation. The workspace has no PostgreSQL client or server, so the three-connection lab was not executed."
+  }
+}
