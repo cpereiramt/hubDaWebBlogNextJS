@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "8b23621a321d0720699f88aed1525dc2f7bfe823d02c43eb2ffcb6fbcaf75489",
+  "reviewer": "ChatGPT editorial review pass (same assistant)",
+  "reviewedAt": "2026-12-02T12:39:03.860Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 27,
+      "evidence": "Checked registration, record binding, nested cascade, null and range checks, and environment precedence against Spring Boot 3.5 documentation. The sample application was not run."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Title, slug, summary and opening identify startup validation of Spring Boot configuration properties."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Provides both Java files, YAML, commands for Bash and PowerShell, targeted failure cases and recovery."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Existing English guides cover PostgreSQL blocking and WSL DNS. No open PR or catalog filename addressed configuration-property validation."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "The tutorial starts with valid settings and introduces one override at a time, with a table for distinguishing failure causes."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Spring Boot 3.5 reference and API pages cover the claims in the guide."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Confirmed the linked Portuguese Spring Boot EC2 guide exists in the master content tree."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/features/external-config.html",
+      "evidence": "Configuration registration and constructor binding, nested validation and property source precedence."
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/using/build-systems.html",
+      "evidence": "Validation starter provides the Hibernate Validator implementation."
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/context/properties/ConfigurationProperties.html",
+      "evidence": "Unknown fields are ignored by default."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "Reviewed examples and expected behavior against Spring Boot 3.5 reference and API documentation. The Maven project and OS-specific commands were not executed."
+  }
+}
