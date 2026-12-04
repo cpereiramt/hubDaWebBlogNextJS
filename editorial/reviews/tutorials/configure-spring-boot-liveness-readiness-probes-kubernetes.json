@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "2426c96fcdb678c0fa9ee432df4302a951c66843b7fed1381bc3f1012952b686",
+  "reviewer": "ChatGPT separate editorial review pass (same assistant; not independent human review)",
+  "reviewedAt": "2026-12-03T14:00:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Reviewed Spring Boot 3.5 Actuator availability health groups, probe paths, main-server-port aliases, shared-dependency caveats and Kubernetes startup semantics against documentation. Commands have not been executed."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Title, summary and slug target a clear intent: configure and troubleshoot Spring Boot Actuator probes for Kubernetes."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Provides Maven dependency, application configuration, example Deployment, dry-run, verification, troubleshooting and safe rollback."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Compared current master guide filenames (Spring Boot configuration validation, PostgreSQL blocking, WSL DNS); no open PRs and no existing guide on Kubernetes health probes."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Sequential how-to structure with tables comparing probe roles and diagnostic symptoms, clear prerequisites and explicit limitations."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted official Spring Boot Actuator and Kubernetes probe documentation; guide also cites Kubernetes Deployment reference."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Confirmed master includes the linked Spring Boot property validation guide and Portuguese EC2 post."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html",
+      "evidence": "Actuator health groups, /livez and /readyz aliases on main port, caution against shared dependencies in liveness."
+    },
+    {
+      "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/",
+      "evidence": "Kubernetes liveness/readiness/startup probe definitions, startup failure budget and HTTP probe behavior."
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "evidence": "Deployment rollout and rollback concepts; commands are not claimed to have been executed."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "Checked examples against documentation only; no local Spring Boot build or Kubernetes deployment was performed."
+  }
+}
