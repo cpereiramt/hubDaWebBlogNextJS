@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "0413ded240ef0900eddafea1dd7f5e792bc35286d767164f1bc9a34ba30a5972",
+  "reviewer": "ChatGPT GPT-6 editorial critique pass (same AI as author; no independent human review)",
+  "reviewedAt": "2026-12-06T14:40:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Read official LangGraph Interrupts, Persistence and Quickstart pages on 2026-12-06. Verified interrupt(), Command(resume=...), same thread_id, default invoke __interrupt__, InMemorySaver limitations, restart-at-node behavior and repeated side-effect risk. No LangGraph runtime execution was performed."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Specific and unique search intent: pause and resume a LangGraph agent with human approval; aligned title, kebab-case slug, summary, problem-led introduction and task-oriented headings. No claimed search volume or rankings."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Complete standalone Python script and environment commands; expected approve/reject outcomes, optional assertion checks, checkpoint inspection, troubleshooting, durability and authorization considerations, alternatives, security and rollback."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Checked all four guide filenames in data/guides on master and confirmed no open PRs. Existing guides concern Spring Boot configuration and probes, WSL2 DNS and PostgreSQL blocking sessions; none addresses LangGraph human approval. New original prose and example."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Sections progress from problem through full code to expected observations and production safeguards. Mock delivery and documentation-only verification are clearly distinguished from real operations."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted LangGraph official interrupts, persistence, and quickstart documentation on 2026-12-06 and included exact URLs in article."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Confirmed both linked existing tutorial filenames on master, validate-configuration-properties-spring-boot.md and configure-spring-boot-liveness-readiness-probes-kubernetes.md; route format /en/tutorials/<slug>/ is supported."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "evidence": "Official documentation consulted 2026-12-06: interrupt/resume, thread ID matching, __interrupt__, restarting a node on resume and side-effect cautions."
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "evidence": "Official documentation consulted 2026-12-06: thread-scoped checkpoints and distinction between in-memory and durable savers."
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/quickstart",
+      "evidence": "Official documentation consulted 2026-12-06: Graph API and pip installation."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "Compared API calls and expected behavior to official documentation. All three Python fenced blocks were syntax-parsed as Python in a separate local check; the LangGraph workflow was not executed, no live external operation was attempted, and npm validation and static build were not run locally. CI remains necessary."
+  }
+}
