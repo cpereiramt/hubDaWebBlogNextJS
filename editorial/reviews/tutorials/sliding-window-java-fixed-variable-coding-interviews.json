@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "a1168cdc8242497315a681aa851fa623606030dc8be72d13aa8c4ea72ed68c20",
+  "reviewer": "ChatGPT GPT-6 editorial critique pass (same AI author; no independent human review)",
+  "reviewedAt": "2026-12-07T18:27:19Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Compared forward-only sliding-window invariants, expected HashMap time caveats, Java 21 Map/HashMap semantics, and negative-number limitations with Oracle Java 21 APIs and USACO Guide. Compiled and ran the complete Java class on OpenJDK 21; independent brute-force oracles covered all arrays of length 0..5 over {-1,0,1}. No performance benchmarks or production tests."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Explicit user intent in title and slug: sliding window in Java for coding interviews; explains both fixed and variable windows, brute-force vs optimized, edge cases and Big-O. No invented search volume or ranks."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Prerequisites, compile/run commands, a self-contained Java listing with deterministic checks, dry walkthrough, expected output, pitfalls, boundary cases, alternative algorithms and recovery strategy are included."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Inspected five English guide filenames and zero open PRs on master commit 2e5e4ecd604ffe9dd5e59cb72d6dc3a64cfe8b24; no existing guide addresses sliding window or coding interview window patterns. New synthetic arrays, explanation and example code are original."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Starts with recognition criteria, then fixed and variable examples, one integrated runnable listing, complexity/invariant proof, troubleshooting and practice prompts. Clearly marks executed local tests separately from documentation-based assertions."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted Oracle Java 21 Map and HashMap API pages and the USACO Guide silver two-pointer and gold sliding-window pages; URLs are present in article and claims align with their scope."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified both internal targets exist as files on master: validate-configuration-properties-spring-boot.md and configure-spring-boot-liveness-readiness-probes-kubernetes.md; /en/tutorials/<slug>/ route is supported by pages/en/[category]/[...slug].js."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+      "evidence": "Consulted Java 21 HashMap API: expected constant-time basic map operations conditional on dispersion; used to qualify variable-window complexity."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html",
+      "evidence": "Consulted Java 21 Map API: map lookup and update semantics used by last-seen algorithm."
+    },
+    {
+      "url": "https://usaco.guide/silver/two-pointers",
+      "evidence": "Consulted explanation of forward-moving pointers, amortized movement and sliding windows as a two-pointer variant."
+    },
+    {
+      "url": "https://usaco.guide/gold/sliding-window",
+      "evidence": "Consulted sliding-window educational examples including window-state structures and monotonic deque."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "Extracted the complete Java fenced listing from final Markdown into SlidingWindowExamples.java and executed javac SlidingWindowExamples.java followed by java SlidingWindowExamples in local OpenJDK 21.0.12.1. The program printed \"All sliding-window checks passed\". Smaller fragment snippets were cross-checked against the complete class. Site npm validator, editorial gate against full repo and static build were NOT executed locally; CI must confirm."
+  }
+}
