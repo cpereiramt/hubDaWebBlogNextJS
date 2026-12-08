@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "64a59ac5498f1052c56eed4ae0fdd0d37115b4bf953b50f6f9f5fe49f5403ed7",
+  "reviewer": "ChatGPT GPT-6 editorial critique pass (same AI as author; not an independent human review)",
+  "reviewedAt": "2026-12-08T12:13:26Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Checked Compose service_healthy behavior, lifecycle limitations, healthcheck grace period, PostgreSQL 16 pg_isready limits, secret mounting and container vs host variable interpolation against official Docker and PostgreSQL docs. Reviewed the YAML and corrected client command to use a single shell string. Docker containers were not run."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Specific search intent: Docker Compose PostgreSQL healthcheck startup race. Title, slug, summary, first paragraph and task-focused sections match the problem; no search metrics are claimed."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Provides prerequisite checks, complete two-service YAML, local password generation, config validation, actual psql verification commands, troubleshooting table, Spring Boot adaptation, cleanup and destructive-volume warning."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Checked master SHA e0126ff4eab8ff0ac8cbae01b47b5be339f3bd81, all six existing guide filenames and zero open PRs. None addresses Docker Compose healthcheck/startup ordering. Article, structure and example are original."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Problem-first explanation, phased walkthrough, clear contrast between healthy server and authenticated SQL, concise diagnostic table and warnings next to destructive commands. No invented execution transcript."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted five official Docker/PostgreSQL pages, with exact HTTPS URLs cited in the article; explained the scope of each relevant claim."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Confirmed master catalog contains configure-spring-boot-liveness-readiness-probes-kubernetes.md and find-blocking-sessions-postgresql.md; repository dynamic /en/[category]/[...slug] route supports both URLs."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+      "evidence": "Documents why service_started does not guarantee readiness and why service_healthy waits for a passing dependency healthcheck."
+    },
+    {
+      "url": "https://docs.docker.com/reference/compose-file/services/",
+      "evidence": "Documents the healthcheck definition and service configuration syntax used in compose.yaml."
+    },
+    {
+      "url": "https://docs.docker.com/compose/how-tos/use-secrets",
+      "evidence": "Documents file-backed Compose secrets, /run/secrets mounting, and supported *_FILE conventions."
+    },
+    {
+      "url": "https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables",
+      "evidence": "Documents how environment variables are made available inside Compose services and relevant interpolation distinctions."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/16/app-pg-isready.html",
+      "evidence": "Documents PostgreSQL 16 pg_isready exit status and the limitation that server availability is not authentication validation."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "PyYAML parsed both fenced YAML blocks locally. A Python local check verified SHA-256 against abc test vector, checked the supported frontmatter and ruled out executable MDX patterns. No docker binary is present: docker compose config, image pull, pg_isready, psql and end-to-end runtime were NOT executed. Repository npm guide validation and static build remain for GitHub CI."
+  }
+}
