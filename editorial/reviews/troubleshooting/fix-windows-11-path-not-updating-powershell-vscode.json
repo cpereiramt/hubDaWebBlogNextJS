@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "5620051cc76a1070113e065eccb2d0cb3e584a8661556c239723268e2f8a5e63",
+  "reviewer": "ChatGPT GPT-6 separate editorial critique pass, same AI as author; no independent human reviewer",
+  "reviewedAt": "2026-12-09T12:50:44Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Checked process, user and machine environment scopes, temporary PATH modification, backed-up user PATH append, stale VS Code environment inheritance, and setx truncation against official Microsoft and VS Code documentation. PowerShell/Windows commands were not executed; guidance warns about expansion, policy and post-backup changes."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Title and slug precisely target Windows 11 PATH changes not appearing in PowerShell and VS Code. The summary, introduction and sections match the diagnostic search intent. No keyword volume or ranking claims."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Diagnostic commands and expected interpretations, safe process-only test, backed-up User PATH update, VS Code restart, command shadowing, alternate installation issues, troubleshooting and rollback instructions."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Verified seven existing English guides on master 566fdb359c518d82d147952aab3182bb8dce255b and zero open PRs; only other Windows troubleshooting guide concerns WSL DNS. Article and examples are original."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Ten H2 sections organized from symptoms to scope analysis, temporary fix, persistent fix, verification and rollback. Clear distinctions between persistent and process-only effects."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Five official Microsoft and VS Code documentation pages consulted, covering all key claims; exact HTTPS URLs occur in article."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified existing internal targets on master: /en/troubleshooting/fix-wsl2-dns-resolution-windows-11/ and /en/tutorials/validate-configuration-properties-spring-boot/; repository routes resolve category/slug."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_Environment_Variables",
+      "evidence": "Process/User/Machine scopes; persistent user changes and process inheritance; consulted December 9, 2026."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setx",
+      "evidence": "setx writes for future command windows; warns about 1024-character truncation and variable-reference expansion; consulted December 9, 2026."
+    },
+    {
+      "url": "https://code.visualstudio.com/docs/terminal/advanced",
+      "evidence": "Subsequent VS Code instances inherit environment from first running instance; consulted December 9, 2026."
+    },
+    {
+      "url": "https://code.visualstudio.com/docs/setup/windows",
+      "evidence": "Windows installation PATH troubleshooting instructs new terminal and expected VS Code bin folder; consulted December 9, 2026."
+    },
+    {
+      "url": "https://code.visualstudio.com/docs/supporting/troubleshoot-terminal-launch",
+      "evidence": "Terminal-specific environment overrides such as terminal.integrated.env.windows; consulted December 9, 2026."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "Windows PowerShell examples were NOT executed: no Windows host/pwsh is available. Local Python verified frontmatter, H2 count, five official URLs and editorial-gate lexical checks; SHA-256 UTF-8 computed and independently compared to the abc known vector. Full npm guide validation, editorial quality gate and static build not run locally; GitHub CI is pending."
+  }
+}
