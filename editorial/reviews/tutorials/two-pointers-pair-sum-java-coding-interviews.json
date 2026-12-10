@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "7261e28cfd487a96054e1de2ac3b0b933626b6a8a29fab904c8d6ad6e4d4a589",
+  "reviewer": "ChatGPT GPT-6 critical editorial review pass (same AI as author; no independent human reviewer)",
+  "reviewedAt": "2026-12-10T23:05:22Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Verified pointer elimination invariant against USACO Guide and Java 21 Map/HashMap APIs against Oracle. Extracted final Java class, compiled and executed with OpenJDK 21.0.12.1; exhaustive small arrays length 0..5 over {-2,-1,0,1,2} and targets -6..6 versus brute-force oracle; duplicate, boundary and extreme long targets. Sorted precondition, HashMap average-case caveat and overflow guard documented. No benchmark."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Clear interview intent: two pointers versus HashMap for Java pair sum; original title, slug, summary, complexity comparisons and worked examples. No search-volume claims."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Self-contained tested class, two algorithms, brute-force oracle, terminal commands, expected output, walkthrough, edge-case table, troubleshooting, alternatives, safety and rollback."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Compared all eight existing English guide paths and zero open PRs in master at 9892497b40142ab0c9ab46a35acdfa3f9700b914. Sliding-window content is related but not duplicated. Examples and harness are original; no independent plagiarism scan."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Follows recognition, baseline, optimized approaches, tested full example, edge cases, complexity, mistakes, and interview invariants."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted Oracle Java 21 Map/HashMap APIs and USACO Guide two-pointers; source URLs present in article."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Checked both linked articles exist in master and en category dynamic route is defined in pages/en/[category]/[...slug].js."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html",
+      "evidence": "Reviewed Map get and putIfAbsent contracts."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+      "evidence": "Reviewed constant-time basic operations conditional on hash dispersion."
+    },
+    {
+      "url": "https://usaco.guide/silver/two-pointers",
+      "evidence": "Reviewed sorted opposite-end pointer movement and its linear scan property."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "Extracted final Java code fence, ran javac TwoPointerPairSum.java followed by java TwoPointerPairSum under OpenJDK 21.0.12.1; output was All pair-sum checks passed. Site npm validate:guides, build-static and editorial quality-gate not executed locally; GitHub CI required."
+  }
+}
