@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "articleSha256": "7261e28cfd487a96054e1de2ac3b0b933626b6a8a29fab904c8d6ad6e4d4a589",
+  "articleSha256": "59f9317802151675ee510b5f741fa7a5767a895d4c7122c41cded281e7ef8afb",
   "reviewer": "ChatGPT GPT-6 critical editorial review pass (same AI as author; no independent human reviewer)",
   "reviewedAt": "2026-12-10T23:05:22Z",
   "criteria": {
     "technicalAccuracy": {
       "score": 28,
-      "evidence": "Verified pointer elimination invariant against USACO Guide and Java 21 Map/HashMap APIs against Oracle. Extracted final Java class, compiled and executed with OpenJDK 21.0.12.1; exhaustive small arrays length 0..5 over {-2,-1,0,1,2} and targets -6..6 versus brute-force oracle; duplicate, boundary and extreme long targets. Sorted precondition, HashMap average-case caveat and overflow guard documented. No benchmark."
+      "evidence": "Verified pointer elimination invariant against USACO Guide and Java 21 Map/HashMap APIs against Oracle. Extracted final Java class, compiled and executed with OpenJDK 21.0.12.1; exhaustive small arrays length 0..5 over {-2,-1,0,1,2} and targets -6..6 versus brute-force oracle; duplicate, boundary and extreme long targets. Sorted precondition, HashMap average-case caveat and overflow guard documented. No benchmark. Editorial correction changes explanatory prose only, leaving Java examples unchanged."
     },
     "seo": {
       "score": 19,
@@ -50,6 +50,6 @@
   ],
   "codeVerification": {
     "status": "executed",
-    "evidence": "Extracted final Java code fence, ran javac TwoPointerPairSum.java followed by java TwoPointerPairSum under OpenJDK 21.0.12.1; output was All pair-sum checks passed. Site npm validate:guides, build-static and editorial quality-gate not executed locally; GitHub CI required."
+    "evidence": "Extracted final Java code fence, ran javac TwoPointerPairSum.java followed by java TwoPointerPairSum under OpenJDK 21.0.12.1; output was All pair-sum checks passed. Site npm validate:guides, build-static and editorial quality-gate not executed locally; GitHub CI required. Correction addressed only inline explanatory prose, with no code edits."
   }
 }
