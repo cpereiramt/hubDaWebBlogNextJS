@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "3264130c142359f89691d8f9be39d769c88d00283a47050195645b5e05730c22",
+  "reviewer": "ChatGPT GPT-6 separate critical editorial review pass (same AI author; no independent human review)",
+  "reviewedAt": "2026-12-14T12:38:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Compared Docker CLI commands, volume persistence, container export limitations, tar backup/restore and volume inspect behavior against official Docker documentation. No Docker Engine was installed. The guide specifically warns that copying live database files is not application-consistent and that tar extraction requires a trusted archive."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Clear user search intent: Docker named-volume backup, restore and verification. Descriptive title, summary, filename and practical sections. No invented SEO or search-volume metrics."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Provides a disposable setup, read-only source, separate archive path, restore into a second volume, inspection and SHA-256 comparison, troubleshooting and scoped rollback/cleanup."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Checked eight guides on master SHA 9892497b40142ab0c9ab46a35acdfa3f9700b914 and the only open PR #54 (Java Two Pointers). Existing Docker Compose guide discusses readiness, not named volume backup/restore. Original example and structure; no independent plagiarism service used."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Problem-first explanation and step-by-step flow with expected output, risk warnings beside commands, explicit verification limitations."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Reviewed official Docker volumes, volume create/inspect, export limitations and Desktop backup docs; all cited URLs present in the final article."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified target master guide files docker-compose-healthchecks-postgresql-startup-order.md and find-blocking-sessions-postgresql.md, with /en category routes in pages/en."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.docker.com/engine/storage/volumes/",
+      "evidence": "Volume lifecycle and Docker-supported auxiliary-container backup and restore process."
+    },
+    {
+      "url": "https://docs.docker.com/reference/cli/docker/volume/",
+      "evidence": "Official supported volume CLI subcommands."
+    },
+    {
+      "url": "https://docs.docker.com/reference/cli/docker/volume/create/",
+      "evidence": "Named-volume creation and reuse behavior."
+    },
+    {
+      "url": "https://docs.docker.com/reference/cli/docker/volume/inspect/",
+      "evidence": "Volume details and inspection examples."
+    },
+    {
+      "url": "https://docs.docker.com/reference/cli/docker/container/export/",
+      "evidence": "Exporting container filesystem excludes mounted volume contents."
+    },
+    {
+      "url": "https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/",
+      "evidence": "Docker Desktop backup and host recovery scope."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "Shell and Docker command syntax were reviewed against official documentation; Docker executable was not present, so no Docker image, volume, tar process or runtime checksum was executed. The gate's conservative MDX lexical rule and YAML frontmatter fields were checked locally. Exact Markdown UTF-8 digest computed by Python hashlib; abc SHA-256 known test vector passed. npm validate:guides, editorial gate against complete repository and static build not run locally; CI must verify."
+  }
+}
