@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "5b987299531532e0dcf90ea5fcbd6322414ca62cf7600c270d0b878866a68304",
+  "reviewer": "ChatGPT GPT-6 separate critical editorial pass (same AI as writer; no human or independent review)",
+  "reviewedAt": "2026-12-16T13:50:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Compared DNS client path, hosts precedence, cache handling, timeout causes, suffix search and resolver-server query flags against Microsoft Learn. Corrected wording to distinguish DNS-only from definitive cache bypass and added explicit placeholder IP warning; no Windows machine or VPN used to execute commands."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Specific Windows 11 DNS resolution troubleshooting intent in title, slug, summary, first paragraphs, and steps. No search volume or performance claims."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Includes baseline checks, adapter inventory, cache and hosts differential diagnosis, approved resolver queries, precise conditional reset/rollback and escalation table."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Checked master 90a5ada2c58f897a89d0120ce2ef2bd924f4085d: 10 editorial guides, zero open PRs. Existing WSL2 article addresses Linux guest DNS, not host-side Windows 11 client resolution. Explanations and command sequence are original; no independent plagiarism scan."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Problem-first prose, actionable numbered sections, conditional safe changes, symptom table, clear limitations. Technical but accessible to Windows developers."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted official Microsoft Learn DNS client troubleshooting and DnsClient cmdlet references; article includes exact source URLs."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified current master has data/guides/troubleshooting/fix-wsl2-dns-resolution-windows-11.md and data/guides/tutorials/docker-compose-healthchecks-postgresql-startup-order.md and Pages Router English category routes."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues",
+      "evidence": "Official Windows Client guide covers cache and hosts precedence, unreachable server timeout, suffix lookup problems and DNS-only examples."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname?view=windowsserver2022-ps",
+      "evidence": "Verified documented Resolve-DnsName flags -Type, -Server, -DnsOnly, -NoHostsFile."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/dnsclient/clear-dnsclientcache?view=windowsserver2022-ps",
+      "evidence": "Verified DNS cache clear operation and its scope."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/dnsclient/?view=windowsserver2022-ps",
+      "evidence": "Verified cmdlet families for Get-DnsClient, Get-DnsClientCache, Get-DnsClientServerAddress and Set-DnsClientServerAddress."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/troubleshoot/troubleshoot-dns-client",
+      "evidence": "Verified nslookup diagnostic role and DNS suffix explanations."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "PowerShell commands and flags inspected against Microsoft Learn; no Windows execution environment, VPN, client adapter, DNS server or PowerShell DnsClient module available. A local Python validation checked frontmatter, headings, lack of unsafe MDX matches and the SHA-256 test vector. npm guide validator, editorial gate against full repository and static build remain for CI."
+  }
+}
