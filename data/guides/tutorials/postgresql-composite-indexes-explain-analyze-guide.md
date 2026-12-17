@@ -12,13 +12,13 @@ A PostgreSQL query can filter a small set of orders and still read far more data
 
 The interesting question is not simply whether to add more columns. It is **which columns belong in the index, in which order, and how to establish that the index improved the actual workload**. An index consumes disk space and increases write and maintenance work. PostgreSQL's planner might correctly choose a sequential scan even when a candidate index exists.
 
-This tutorial builds a disposable example on PostgreSQL 16, explains a baseline plan, creates one candidate composite index, and shows how to inspect the result with \`EXPLAIN (ANALYZE, BUFFERS)\`. It uses a predictable test-data generator, but does **not** present invented timings, execution plans, or speedup percentages. Run the commands in your own database to obtain observations.
+This tutorial builds a disposable example on PostgreSQL 16, explains a baseline plan, creates one candidate composite index, and shows how to inspect the result with `EXPLAIN (ANALYZE, BUFFERS)`. It uses a predictable test-data generator, but does **not** present invented timings, execution plans, or speedup percentages. Run the commands in your own database to obtain observations.
 
 ## 1. Prerequisites and a safe testing boundary
 
-Use PostgreSQL 16 and its \`psql\` client; the main B-tree principles are relevant to other supported PostgreSQL versions, but examples and reference links below target version 16. You need permission to create a temporary practice database or an isolated schema and to create indexes. Use a disposable development instance, not production.
+Use PostgreSQL 16 and its `psql` client; the main B-tree principles are relevant to other supported PostgreSQL versions, but examples and reference links below target version 16. You need permission to create a temporary practice database or an isolated schema and to create indexes. Use a disposable development instance, not production.
 
-The SQL shown here changes tables and can create substantial disk I/O. Even \`EXPLAIN ANALYZE\` **executes** the statement: testing an UPDATE, DELETE, or INSERT that way can change data. The examples use SELECT only. On production systems, obtain permission and review the execution risk before creating large indexes or running repeated scans.
+The SQL shown here changes tables and can create substantial disk I/O. Even `EXPLAIN ANALYZE` **executes** the statement: testing an UPDATE, DELETE, or INSERT that way can change data. The examples use SELECT only. On production systems, obtain permission and review the execution risk before creating large indexes or running repeated scans.
 
 Start with an empty database of your own:
 
@@ -27,13 +27,13 @@ createdb index_lab
 psql -v ON_ERROR_STOP=1 -d index_lab
 ~~~
 
-If \`createdb\` is not on your PATH, launch \`psql\` through your approved PostgreSQL installation. Never run the cleanup command later against a database you did not create for this guide.
+If `createdb` is not on your PATH, launch `psql` through your approved PostgreSQL installation. Never run the cleanup command later against a database you did not create for this guide.
 
 An isolated test dataset is useful because real order tables may contain confidential customer information or different data distributions. The generated rows use artificial customer identifiers and order statuses only.
 
 ## 2. Create a reproducible query shape
 
-Run these commands in \`psql\`. The table represents orders from many customers with three statuses and different creation times. A generated identity column supplies a stable unique key.
+Run these commands in `psql`. The table represents orders from many customers with three statuses and different creation times. A generated identity column supplies a stable unique key.
 
 ~~~sql
 CREATE TABLE order_events (
@@ -58,7 +58,7 @@ FROM generate_series(1, 100000) AS g;
 ANALYZE order_events;
 ~~~
 
-This creates 100,000 artificial rows. That is a setup size, **not a measured benchmark**. The built-in \`ANALYZE\` command refreshes statistics that PostgreSQL's planner uses to estimate row counts and costs. Automatic statistics collection may already be enabled, but explicitly analyzing a new bulk-loaded test table makes the example more predictable.
+This creates 100,000 artificial rows. That is a setup size, **not a measured benchmark**. The built-in `ANALYZE` command refreshes statistics that PostgreSQL's planner uses to estimate row counts and costs. Automatic statistics collection may already be enabled, but explicitly analyzing a new bulk-loaded test table makes the example more predictable.
 
 Here is the user-facing query we want to examine:
 
@@ -73,7 +73,7 @@ LIMIT 20;
 
 This combination has a recognizable shape: **equality predicates, followed by a sort on a timestamp, followed by a small LIMIT**. The desired index might allow PostgreSQL to seek a customer's paid orders and walk timestamps from newest to oldest.
 
-There is one subtlety in this toy data. Customer 42 corresponds to generator values ending in 41, so its orders are always marked \`paid\`; customer and status are correlated. Real systems may have independent or partially correlated fields. A composite index can still be a useful candidate, but do not use this artificial distribution to claim a representative real-world speedup.
+There is one subtlety in this toy data. Customer 42 corresponds to generator values ending in 41, so its orders are always marked `paid`; customer and status are correlated. Real systems may have independent or partially correlated fields. A composite index can still be a useful candidate, but do not use this artificial distribution to claim a representative real-world speedup.
 
 ## 3. Establish the baseline with EXPLAIN ANALYZE
 
@@ -89,16 +89,16 @@ ORDER BY created_at DESC
 LIMIT 20;
 ~~~
 
-Ordinary \`EXPLAIN\` shows a proposed plan without running the query. Adding \`ANALYZE\` runs it and includes observed row counts and timing. \`BUFFERS\` reports buffer activity, useful for understanding whether repeated runs benefited from cached pages. \`VERBOSE\` adds details such as output columns. The planner can choose a different plan after statistics refreshes, configuration changes, or table growth.
+Ordinary `EXPLAIN` shows a proposed plan without running the query. Adding `ANALYZE` runs it and includes observed row counts and timing. `BUFFERS` reports buffer activity, useful for understanding whether repeated runs benefited from cached pages. `VERBOSE` adds details such as output columns. The planner can choose a different plan after statistics refreshes, configuration changes, or table growth.
 
-Read the plan from the leaf nodes upward. Depending on machine settings and data characteristics, the baseline may use a \`Seq Scan\`, \`Sort\`, or another combination. The generated table has a primary-key index on \`id\`, but that does not provide an efficient search path for \`customer_id\` and \`status\`.
+Read the plan from the leaf nodes upward. Depending on machine settings and data characteristics, the baseline may use a `Seq Scan`, `Sort`, or another combination. The generated table has a primary-key index on `id`, but that does not provide an efficient search path for `customer_id` and `status`.
 
 Record these properties without assuming their values:
 
-- The scan node type, and whether its \`Filter\` removed many rows.
-- Estimated \`rows\` versus \`actual rows\` at the relevant nodes.
-- Whether a \`Sort\` node is present and which sort method it uses.
-- The \`Buffers\` counters and total \`Execution Time\`.
+- The scan node type, and whether its `Filter` removed many rows.
+- Estimated `rows` versus `actual rows` at the relevant nodes.
+- Whether a `Sort` node is present and which sort method it uses.
+- The `Buffers` counters and total `Execution Time`.
 - Planning time separately from execution time.
 
 A lower cost estimate is not an actual elapsed-time measurement. Costs use planner units, while actual timing and buffer counts come from execution. A plan that contains an index scan is not automatically faster than one that uses a sequential scan.
@@ -116,11 +116,11 @@ ON order_events (customer_id, status, created_at DESC);
 
 Why this order?
 
-First, \`customer_id\` identifies one customer. Second, \`status\` narrows that customer's orders. Both are equality conditions in the example query. Finally, \`created_at DESC\` aligns with the requested ordering within a fixed customer-and-status group. Under a suitable plan, PostgreSQL can read rows in the required timestamp order and stop when it has enough results.
+First, `customer_id` identifies one customer. Second, `status` narrows that customer's orders. Both are equality conditions in the example query. Finally, `created_at DESC` aligns with the requested ordering within a fixed customer-and-status group. Under a suitable plan, PostgreSQL can read rows in the required timestamp order and stop when it has enough results.
 
-For this specific query, reversing the first two equality columns could also be reasonable. Do not repeat the simplistic advice that “the most selective column always goes first.” **Leading-column reuse across other important queries** is often more important. For instance, an index starting with \`customer_id\` is more promising for customer-only lookups than one starting with \`status\`, all else being equal.
+For this specific query, reversing the first two equality columns could also be reasonable. Do not repeat the simplistic advice that “the most selective column always goes first.” **Leading-column reuse across other important queries** is often more important. For instance, an index starting with `customer_id` is more promising for customer-only lookups than one starting with `status`, all else being equal.
 
-The requested \`SELECT\` also reads \`id\` and \`amount_cents\`. The initial index does not contain those values, so PostgreSQL may need heap reads. That is not a flaw by itself. Keeping indexes compact can be valuable for write-heavy systems.
+The requested `SELECT` also reads `id` and `amount_cents`. The initial index does not contain those values, so PostgreSQL may need heap reads. That is not a flaw by itself. Keeping indexes compact can be valuable for write-heavy systems.
 
 ## 5. Compare the plan after the index
 
@@ -138,7 +138,7 @@ ORDER BY created_at DESC
 LIMIT 20;
 ~~~
 
-Look for an \`Index Scan\` or another index-backed strategy referencing the new index. An \`Index Cond\` shows which predicates constrain an index scan; a \`Filter\` may still remove rows after access. If the index provides the required order, the planner may omit a separate \`Sort\` node.
+Look for an `Index Scan` or another index-backed strategy referencing the new index. An `Index Cond` shows which predicates constrain an index scan; a `Filter` may still remove rows after access. If the index provides the required order, the planner may omit a separate `Sort` node.
 
 There is deliberately no example of “your output should take 2 ms.” PostgreSQL plan choices vary with row distribution, statistics, work memory, the proportion of qualifying rows, cached pages, storage and parallelism. Even two back-to-back executions are not comparable without considering warm versus cold caches.
 
@@ -160,7 +160,7 @@ ORDER BY created_at DESC, id DESC
 LIMIT 20;
 ~~~
 
-The second query uses \`id\` as a deterministic tie-breaker. **Its order is not fully supported by the three-column index above** when multiple rows share the same timestamp: the planner might sort those ties. If stable pagination needs both keys, evaluate an index including \`id DESC\` at the end and measure that distinct query. Do not silently assume an index on timestamps defines order for tied values.
+The second query uses `id` as a deterministic tie-breaker. **Its order is not fully supported by the three-column index above** when multiple rows share the same timestamp: the planner might sort those ties. If stable pagination needs both keys, evaluate an index including `id DESC` at the end and measure that distinct query. Do not silently assume an index on timestamps defines order for tied values.
 
 ## 6. Understand equality, range conditions and index ordering
 
@@ -176,7 +176,7 @@ ORDER BY created_at DESC
 LIMIT 20;
 ~~~
 
-This is a good conceptual match for the same index: two equalities followed by a range condition on \`created_at\`. The timestamp restriction can bound index navigation, while the descending order may allow the scan to stop early. Whether the optimizer chooses that path remains an empirical question.
+This is a good conceptual match for the same index: two equalities followed by a range condition on `created_at`. The timestamp restriction can bound index navigation, while the descending order may allow the scan to stop early. Whether the optimizer chooses that path remains an empirical question.
 
 Now remove the customer predicate:
 
@@ -188,13 +188,13 @@ ORDER BY created_at DESC
 LIMIT 20;
 ~~~
 
-The leading \`customer_id\` column is no longer constrained. The index may be less attractive, because entries are ordered by customer before status and timestamp. For a frequently executed global “latest paid orders” query, a different index beginning with \`status\` might be a better candidate. One index rarely serves every filter combination optimally.
+The leading `customer_id` column is no longer constrained. The index may be less attractive, because entries are ordered by customer before status and timestamp. For a frequently executed global “latest paid orders” query, a different index beginning with `status` might be a better candidate. One index rarely serves every filter combination optimally.
 
-Remember that PostgreSQL can scan a B-tree in either direction. Declaring \`DESC\` on the timestamp makes the intended ordering explicit, but for a single trailing sort column under fixed leading equalities, a backward scan can sometimes satisfy the reverse order too. Mixed ascending/descending ordering across multiple non-fixed columns requires more careful index design.
+Remember that PostgreSQL can scan a B-tree in either direction. Declaring `DESC` on the timestamp makes the intended ordering explicit, but for a single trailing sort column under fixed leading equalities, a backward scan can sometimes satisfy the reverse order too. Mixed ascending/descending ordering across multiple non-fixed columns requires more careful index design.
 
 ## 7. Optional covering and partial indexes: trade-offs
 
-A covering index can store additional values through \`INCLUDE\`:
+A covering index can store additional values through `INCLUDE`:
 
 ~~~sql
 -- Alternative design: create only after evaluating the base index.
@@ -214,15 +214,15 @@ ON order_events (customer_id, created_at DESC)
 WHERE status = 'paid';
 ~~~
 
-A partial index can be smaller, but query predicates must imply its condition for the planner to use it. Parameterized queries may complicate implication because the optimizer cannot always assume a parameter equals \`paid\`. Avoid building this index merely because it appears compact in a sample dataset.
+A partial index can be smaller, but query predicates must imply its condition for the planner to use it. Parameterized queries may complicate implication because the optimizer cannot always assume a parameter equals `paid`. Avoid building this index merely because it appears compact in a sample dataset.
 
 In this tutorial, these statements are **alternatives**, not required steps. If you try them, compare each candidate against the baseline in separate controlled experiments. Adding all three indexes at once hides which design is necessary.
 
 ## 8. Common traps and troubleshooting
 
-**“PostgreSQL still does a sequential scan.”** That may be correct for a tiny table, a filter matching much of the data, or expensive heap lookups. Confirm statistics with \`ANALYZE\`, check actual qualifying rows, and avoid treating an index as a requirement.
+**“PostgreSQL still does a sequential scan.”** That may be correct for a tiny table, a filter matching much of the data, or expensive heap lookups. Confirm statistics with `ANALYZE`, check actual qualifying rows, and avoid treating an index as a requirement.
 
-**“Estimated rows differ greatly from actual rows.”** Data skew, correlation, or stale statistics can distort estimates. In this generated dataset, \`customer_id\` and \`status\` are correlated by construction. Real workloads may need statistics investigation, and PostgreSQL supports extended statistics for some kinds of multicolumn dependencies. An index alone cannot correct every cardinality estimate.
+**“Estimated rows differ greatly from actual rows.”** Data skew, correlation, or stale statistics can distort estimates. In this generated dataset, `customer_id` and `status` are correlated by construction. Real workloads may need statistics investigation, and PostgreSQL supports extended statistics for some kinds of multicolumn dependencies. An index alone cannot correct every cardinality estimate.
 
 **“The query became slower after indexing.”** Index creation adds maintenance cost to writes. A longer execution might reflect cache state, concurrent load, an unfortunate scan choice, or simply noise. Compare multiple runs and buffer activity under similar conditions rather than trusting one number.
 
@@ -234,7 +234,7 @@ In this tutorial, these statements are **alternatives**, not required steps. If 
 
 ## 9. Production rollout, alternatives and rollback
 
-On large production tables, ordinary \`CREATE INDEX\` can interfere with writes. PostgreSQL documents \`CREATE INDEX CONCURRENTLY\` to reduce blocking of concurrent writes, with important caveats: it performs more work, cannot run inside a transaction block, and failures may leave an invalid index that requires inspection and cleanup. Schedule and monitor the operation according to your database change policy.
+On large production tables, ordinary `CREATE INDEX` can interfere with writes. PostgreSQL documents `CREATE INDEX CONCURRENTLY` to reduce blocking of concurrent writes, with important caveats: it performs more work, cannot run inside a transaction block, and failures may leave an invalid index that requires inspection and cleanup. Schedule and monitor the operation according to your database change policy.
 
 First inspect candidate size and validity in a test environment:
 
@@ -258,7 +258,7 @@ DROP INDEX IF EXISTS order_events_customer_status_created_idx;
 
 If you also created either optional index, drop it explicitly by its own name. Do not copy these commands blindly to production: inspect dependencies and verify that no other workload relies on the index first. Dropping an index can make other queries slower.
 
-Finally, **only when you are certain that \`index_lab\` is the disposable database created for this exercise**, exit \`psql\` and remove the database from your shell:
+Finally, **only when you are certain that `index_lab` is the disposable database created for this exercise**, exit `psql` and remove the database from your shell:
 
 ~~~bash
 # Exit psql first using \q
