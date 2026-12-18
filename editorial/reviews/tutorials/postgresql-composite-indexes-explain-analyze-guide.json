@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "70a1b762e7bc14d464e659001527ca9eced5e1d60846e31caf01ed9a5e5003ff",
+  "reviewer": "ChatGPT GPT-6 critical editorial review pass (same AI as the author; no independent human reviewer)",
+  "reviewedAt": "2026-12-17T12:01:27.780Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 27,
+      "evidence": "Reviewed PostgreSQL 16 official multicolumn B-tree index leftmost-equality/range behavior; EXPLAIN ANALYZE executes statements; ANALYZE refreshes planner statistics; CREATE INDEX CONCURRENTLY transaction and failure caveats. Corrected the explanation of tie-breaking and warned that including id changes sort requirements. No PostgreSQL server or psql command execution was available; no performance measurements claimed."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Specific intent: optimize PostgreSQL composite indexes with EXPLAIN ANALYZE and column order. Descriptive title, slug, summary, question-led introduction, examples, and comparisons. No search traffic or ranking claims."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Self-contained disposable database creation, 100k synthetic rows, baseline EXPLAIN, candidate index, verification queries, range cases, alternative designs, troubleshoots, destructive cleanup safeguards and rollback."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Checked 11 existing English guide paths and zero open PRs against master c0cb08ac06071a849f99650badd871911be5a5ff; the only existing PostgreSQL troubleshooting guide is about blocking sessions, not composite indexing. Original prose and artificial SQL example; no plagiarism scanner run."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Step-by-step structure and clearly separated hypotheses, expected qualitative observations and unmeasured outcomes. Explicit cautions beside operations and intentional avoidance of fabricated plan output."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Directly opened and read official PostgreSQL 16 documentation for multicolumn indexes, Using EXPLAIN, CREATE INDEX, and ANALYZE."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Checked that both internal destinations exist in master: find-blocking-sessions-postgresql.md and docker-compose-healthchecks-postgresql-startup-order.md; category dynamic routing exists in pages/en/[category]."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://www.postgresql.org/docs/16/indexes-multicolumn.html",
+      "evidence": "Read leading-equality and inequality column constraints for multicolumn B-tree scans."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/16/using-explain.html",
+      "evidence": "Read plan nodes, estimated costs, actual rows and EXPLAIN ANALYZE caveats."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/16/sql-createindex.html",
+      "evidence": "Read composite index syntax, INCLUDE, partial indexes, concurrent creation behavior."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/16/sql-analyze.html",
+      "evidence": "Read syntax and statistic collection effect on planner decisions."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "SQL syntax and operational caveats were checked against PostgreSQL 16 documentation; PostgreSQL/psql were not available for execution. Local content checks performed in JS for frontmatter, heading count, placeholder/MDX heuristics and SHA-256 abc vector; full npm guide validator, repository quality gate and static build not executed locally. GitHub CI remains authoritative."
+  }
+}
