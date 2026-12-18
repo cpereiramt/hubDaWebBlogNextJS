@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "2540b1f237d1bc4abf9c7ccdc489df07787924c1ecbe532c34e3fe36aa7d5ada",
+  "reviewer": "ChatGPT — second-pass editorial self-review (same AI author; human approval pending)",
+  "reviewedAt": "2026-12-18T18:11:05Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 29,
+      "evidence": "Reviewed prefix-frequency invariant, zero seed, lookup-before-insert, non-empty boundaries, signed arithmetic and Java int-array bounds; ran all 5011 checks with Java 21 source launch. No benchmark or unconditional worst-case hash performance claim."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Specific English search intent for target-sum subarray counts, descriptive title, summary, slug, tags, headings and direct answer. No live search-volume claims."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "JDK prerequisites, self-contained runnable class, baseline, worked trace, deterministic assertions, troubleshooting, alternatives and recovery guidance."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Original mixed-sign example and test suite; catalog of 11 master guides and open PostgreSQL PR inspected. Highest 5-word shingle similarity to existing guide 0.0077 (below 0.8); no existing prefix-sum counting tutorial."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Reviewed English prose, tables, inclusive-index examples versus half-open proof, linear sequence of steps and interview summary."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted Oracle Java SE 21 HashMap, Map and JLS integer operations for API semantics, complexity assumptions and overflow."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Both related guide slugs confirmed in master: sliding-window-java-fixed-variable-coding-interviews and two-pointers-pair-sum-java-coding-interviews, using documented /en/tutorials/ canonical routes."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+      "evidence": "Basic operation performance depends on hash distribution; resizing costs and memory caveats."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html",
+      "evidence": "getOrDefault returns fallback for an absent mapping and put associates a value with a key."
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.2",
+      "evidence": "Reviewed integer arithmetic, signed integral ranges, and silent overflow."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "Extracted exact fenced Java class and ran `java PrefixSumSubarrays.java` using OpenJDK 21.0.13.1; exit code 0, stdout PASS: 11 fixed cases and 5000 differential tests. Standalone javac executable unavailable; Java source launcher compiled and executed class. No performance benchmark."
+  }
+}
