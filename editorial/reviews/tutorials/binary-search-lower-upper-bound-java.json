@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "226df0f320b1972b3335540c4fd0b5dc7d0ed60e22edf9ea85a6736eb862af76",
+  "reviewer": "ChatGPT GPT-6 separate editorial critique pass (same AI as author; no independent human review)",
+  "reviewedAt": "2026-12-19T15:45:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 29,
+      "evidence": "Reviewed half-open interval invariants, duplicate boundaries, occurrence sentinels, overflow-safe midpoint and sorted-input precondition against Oracle Java 21 Arrays/Collections and JLS. Compiled and executed the complete self-contained example with OpenJDK 21.0.12.1; deterministic and exhaustive small-domain checks passed. Not a benchmark or production test."
+    },
+    "seo": {
+      "score": 18,
+      "evidence": "Focused query intent in title, slug, summary and headings: Java lower bound, upper bound, duplicate range and insertion point. No search-volume or ranking claims."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Complete runnable class, Java setup, linear baseline, detailed trace, tests, complexity, edge cases, alternatives, rollback guidance and concurrency warning."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Inspected master catalog of 13 English guides and checked open PRs (none) against master 155896e5ff89fd76c4d0b3d18f13bdc8227959af. No existing guide covers binary search boundaries. Explanations and examples are original."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Explains intent and definitions before invariants, trace and executable class; clear troubleshooting table and interview takeaways."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Checked relevant Oracle Java SE 21 Arrays, Collections and JLS documentation for API contracts and integer arithmetic semantics. These official HTTPS links appear in the Markdown."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Validated two internal target filenames on master: sliding-window-java-fixed-variable-coding-interviews.md and two-pointers-pair-sum-java-coding-interviews.md; dynamic /en/tutorials route exists."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html",
+      "evidence": "Checked binarySearch sorted-input precondition, undefined duplicate match index and insertion-point encoding."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html",
+      "evidence": "Checked sorted-list binary search contract and duplicate behavior."
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.2",
+      "evidence": "Checked integer range and wraparound arithmetic relevant to midpoint calculation."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "Extracted complete Java fenced program from final Markdown and executed javac BinarySearchBounds.java and java BinarySearchBounds with OpenJDK 21.0.12.1. Observed 'All binary-search boundary checks passed'. The test enumerates sorted arrays of lengths 0..7 over {-1,0,1} and targets -2..2 against separate linear oracles. Full repository build and CI have not yet run."
+  }
+}
