@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "aae62e3960e86de10680f6fa5162fdd49545262f8c0a35b75843a01739f33b66",
+  "reviewer": "ChatGPT GPT-6, separate editorial critique pass by same AI author; no independent human reviewer",
+  "reviewedAt": "2026-12-21T13:40:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Reviewed RecursiveCharacterTextSplitter separator strategy, character-based chunk_size, best-effort chunk_overlap, metadata behavior, and split_documents against LangChain integration guide and Python API reference. Distinguishes expected assertions from execution. Python snippets parsed; only standalone fixed-width fixture executed. Exact LangChain-dependent test not executed because package absent."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Specific intent in title, slug and summary: chunk size and overlap for RAG in LangChain Python. Concrete comparison, verification and troubleshooting; no keyword volume, ranking or conversion claims."
+    },
+    "usefulness": {
+      "score": 14,
+      "evidence": "Includes prerequisite isolation, install commands, complete Python fixture with metadata, three configurations, output inspection, evaluation method, troubleshooting, safe rollback and privacy considerations. Does not provide a real model-level retrieval benchmark."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Compared article intent to all 14 English guide filenames in master d98c743119d9458d2a5dc899775f474bc79c7adc and zero open PRs on 2026-12-21. No existing dedicated RAG document splitting guide. Synthetic policy examples and explanation are original."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Problem-first narrative followed by prerequisites, complete fixture, walkthrough, comparisons, evaluation plan, troubleshooting, and official references. Explicit expected-versus-observed distinctions."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted current LangChain official text splitter integration guide, API reference for RecursiveCharacterTextSplitter and split_documents, retrieval and RAG walkthroughs; URLs are in article."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Confirmed existing LangGraph approval tutorial slug on master and /en/tutorials/ route in pages/en/[category]/index.js; legacy /blog/ route remains present."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.langchain.com/oss/python/integrations/splitters",
+      "evidence": "Current overview describes recursive splitting and selection of text splitters; verified on 2026-12-21."
+    },
+    {
+      "url": "https://reference.langchain.com/python/langchain-text-splitters/character/RecursiveCharacterTextSplitter",
+      "evidence": "API reference identifies recursive separator class, constructor options and split methods; verified on 2026-12-21."
+    },
+    {
+      "url": "https://reference.langchain.com/python/langchain-text-splitters/base/TextSplitter/split_documents",
+      "evidence": "API method accepts iterable of Documents and returns list of Documents; verified on 2026-12-21."
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/deepagents/retrieval",
+      "evidence": "Official retrieval guide situates document loading, text splitting and vector retrieval in custom knowledge bases."
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/deepagents/rag",
+      "evidence": "Official RAG example uses recursive text splitting before embedding and storage."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "Parsed both Python fenced samples with ast.parse in Python local runtime; executed only dependency-free fixed_width_chunks assertions successfully. Import test for langchain_text_splitters returned ModuleNotFoundError; therefore full chunk_demo.py and npm guide validator, repository editorial test suite and Next.js static build were NOT executed. Their expected behavior is described, not claimed observed."
+  }
+}
