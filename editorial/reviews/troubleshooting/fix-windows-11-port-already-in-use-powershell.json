@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "bc78a586967e361d3666282bd9ea906b1394e728e0d351c36e3cb192f874c92f",
+  "reviewer": "ChatGPT GPT-6 — separate critical editorial review pass by the same AI author; no independent human review",
+  "reviewedAt": "2026-12-22T12:20:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Compared Windows 11 TCP listener state/PID filtering and stop-process WhatIf/Confirm with official Get-NetTCPConnection, Get-Process, Stop-Process, Get-CimInstance and netstat docs. Separately checked UDP endpoint, netsh exclusion and Test-NetConnection semantics. Qualified address-family and port-binding caveats. No Windows command was executed; examples are documentation-based."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Specific Windows 11 PowerShell port already in use search intent appears in title, summary and slug, with practical diagnostics and verification, no fabricated keyword volume or rankings."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Read-only initial diagnostics, PID resolution, service lookup, safe stop and reconfiguration options, netstat fallback, UDP and reserved port scenarios, validation, troubleshooting matrix, rollbacks and safety warnings."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Compared all 15 English guide paths and zero open PRs against master 4220a59b16d1ef3a735e79c48b0f57c131abff9c. Existing Windows guides cover DNS and PATH; no port ownership diagnosis guide exists. Synthetic examples and explanatory structure are original."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Nine top-level sections progress from listener and PID diagnosis through safe remediation, alternative tools, verification and rollback. Commands include expected interpretations rather than invented logs."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Nine relevant official Microsoft Learn pages were actually consulted via web search and reviewed for the described parameters, with all URLs included in the article."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Confirmed both internal target files on master: configure-spring-boot-liveness-readiness-probes-kubernetes.md and fix-windows-11-path-not-updating-powershell-vscode.md; dynamic /en tutorials and troubleshooting routes and sitemap code exist."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection?view=windowsserver2025-ps",
+      "evidence": "Verified LocalPort, State Listen and OwningProcess parameters in Microsoft cmdlet reference."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.5",
+      "evidence": "Verified PID-based process lookup and privilege/visibility caveats."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/stop-process?view=powershell-7.5",
+      "evidence": "Verified Id, WhatIf and Confirm are supported; author emphasizes clean application shutdown first."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/cimcmdlets/get-ciminstance?view=powershell-7.5",
+      "evidence": "Verified CIM lookup syntax and class-based inspection; examples are not claimed as executed."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat",
+      "evidence": "Verified -a -n -o -p TCP switch behavior and PID output."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcp-ip-port-exhaustion-troubleshooting",
+      "evidence": "Verified that TIME_WAIT/outbound port exhaustion is distinct from a simple listening-port conflict."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netudpendpoint?view=windowsserver2025-ps",
+      "evidence": "Verified LocalPort and OwningProcess on UDP endpoints; no TCP Listen state."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface",
+      "evidence": "Verified netsh interface IPv4 excludedportrange show and active/persistent store parameters."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection?view=windowsserver2025-ps",
+      "evidence": "Verified Port parameter and TcpTestSucceeded semantics for basic TCP connectivity."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "All PowerShell/Windows examples were checked against linked Microsoft documentation; none was executed on a Windows system. Local Python verified exact UTF-8 SHA-256, abc digest vector, frontmatter fields, link inclusion, H2 count and lexical executable-MDX heuristic. The full Node editorial quality gate, npm guide validator, and Next.js static build are not claimed executed locally; CI must validate."
+  }
+}
