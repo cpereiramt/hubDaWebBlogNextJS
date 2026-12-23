@@ -28,7 +28,7 @@ A monotonic stack also solves next smaller, previous greater, and greater-or-equ
 
 For each index, examine later positions in ascending order. Stop at the first strictly larger value. Initialize all answers to -1 so positions without a match remain unresolved.
 
-~~~java
+```java
 static int[] bruteForce(int[] values) {
     int[] answer = new int[values.length];
     Arrays.fill(answer, -1);
@@ -42,7 +42,7 @@ static int[] bruteForce(int[] values) {
     }
     return answer;
 }
-~~~
+```
 
 For a decreasing input, every outer iteration inspects almost all remaining positions. The number of comparisons approaches n times (n minus one) divided by two. This gives **O(n squared)** time in the worst case and O(n) space for the result array.
 
@@ -82,7 +82,7 @@ This mistake often survives simple examples without duplicates. Always include a
 
 Save the following self-contained class as NextGreater.java. It includes the optimized method, an independent brute-force implementation, fixed assertions, and deterministic randomized comparisons.
 
-~~~java
+```java
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
@@ -141,20 +141,20 @@ public class NextGreater {
         System.out.println("All fixed and 15500 differential cases passed.");
     }
 }
-~~~
+```
 
 Compile and run it with a JDK on your PATH:
 
-~~~bash
+```bash
 javac NextGreater.java
 java NextGreater
-~~~
+```
 
 The expected successful output is:
 
-~~~text
+```text
 All fixed and 15500 differential cases passed.
-~~~
+```
 
 **Actual verification:** This exact class was compiled and executed using OpenJDK 21.0.12.1 during article preparation. All five fixed assertions and 15,500 deterministic differential cases passed. These results are functional tests, not a performance benchmark, a production trial, or a claim of exhaustive input coverage.
 
