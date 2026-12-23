@@ -83,6 +83,16 @@ async function main() {
   await checkPublic(item.canonical)
   const prior = await findExisting(item.canonical)
   if (prior) {
+    if (publish && !prior.published && Number.isInteger(prior.id)) {
+      const updated = await request('/articles/' + prior.id, {
+        method: 'PUT', body: JSON.stringify({ article: { published: true } }),
+      })
+      if (!updated.published || updated.canonical_url !== item.canonical) {
+        throw new Error('DEV draft promotion response was incomplete; inspect DEV before retrying')
+      }
+      console.log(JSON.stringify({ result: 'published-existing-draft', dev_id: updated.id, dev_url: updated.url, published: updated.published }))
+      return
+    }
     console.log(JSON.stringify({ result: 'already-exists', dev_url: prior.url, published: prior.published }))
     return
   }
