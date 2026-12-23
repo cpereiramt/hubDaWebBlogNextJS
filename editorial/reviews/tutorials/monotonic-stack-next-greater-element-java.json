@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "articleSha256": "66402870270dcba95a744bce7cd25ceda54a099d0c54549a818bede718f30501",
+  "articleSha256": "fdb277f98ae2f828d14680ee230b9bfff471edddeb9bef4f178609063dbf5634",
   "reviewer": "ChatGPT GPT-6, separate critical editorial pass by same AI author; no independent human review",
   "reviewedAt": "2026-12-23T13:35:00Z",
   "criteria": {
@@ -22,7 +22,7 @@
     },
     "readability": {
       "score": 9,
-      "evidence": "Nine H2 sections guide readers from recognition and baseline through invariant, trace, Java implementation, proof and variants. No unsafe HTML/MDX is included."
+      "evidence": "Nine H2 sections guide readers from recognition and baseline through invariant, trace, Java implementation, proof and variants. No unsafe HTML/MDX is included. Code fences corrected to triple-backtick format required by the repository's editorial gate."
     },
     "references": {
       "score": 5,
@@ -50,6 +50,6 @@
   ],
   "codeVerification": {
     "status": "executed",
-    "evidence": "The complete NextGreater.java program copied verbatim into the final article was compiled and run with javac/java on OpenJDK 21.0.12.1: all five fixed assertions and 15,500 seeded random differential comparisons passed. No runtime performance measurement, full npm static site build, or DEV API publication is claimed. SHA-256 checked with standard abc vector and computed against submitted Markdown content."
+    "evidence": "The complete NextGreater.java program copied verbatim into the final article was compiled and run with javac/java on OpenJDK 21.0.12.1: all five fixed assertions and 15,500 seeded random differential comparisons passed. No runtime performance measurement, full npm static site build, or DEV API publication is claimed. SHA-256 checked with standard abc vector and computed against submitted Markdown content. The Markdown code fences were then corrected without altering Java source bytes; the editorial review digest was updated accordingly."
   }
 }
