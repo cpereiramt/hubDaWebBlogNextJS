@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "66402870270dcba95a744bce7cd25ceda54a099d0c54549a818bede718f30501",
+  "reviewer": "ChatGPT GPT-6, separate critical editorial pass by same AI author; no independent human review",
+  "reviewedAt": "2026-12-23T13:35:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 29,
+      "evidence": "Compared Java 21 ArrayDeque/Deque/Stack API contracts against Oracle sources. Verified strict next-greater invariant, duplicates, empty array, negative input, amortized O(n) proof. Extracted and compiled the exact complete Java class on OpenJDK 21.0.12.1; five fixed assertions and 15,500 deterministic differential cases against brute force passed. No production or benchmark claim."
+    },
+    "seo": {
+      "score": 19,
+      "evidence": "Title, slug, summary and H2 headings target a concrete coding interview search intent: monotonic stack next greater element Java indices O(n). No fabricated search metrics or rankings."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Includes recognition cues, independent quadratic baseline, proof, duplicate walkthrough, complete runnable class, reproducible tests, adaptations, bug table, prerequisites and limitations."
+    },
+    "originality": {
+      "score": 15,
+      "evidence": "Checked all 16 English guide paths on master 773b7ad38579bd113e1c36d125f3a880a5c95d17 and zero open PRs. Existing algorithms guides cover sliding window, two pointers, prefix sums and binary search but not monotonic stack or next-greater."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Nine H2 sections guide readers from recognition and baseline through invariant, trace, Java implementation, proof and variants. No unsafe HTML/MDX is included."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Three consulted official Oracle Java SE 21 API references are included verbatim in the article; algorithm proof is original rather than attributed to Oracle."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified destination slugs on master for binary search bounds, sliding window, two pointers and prefix sums. English category pages and sitemap generation exist."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html",
+      "evidence": "Checked that ArrayDeque implements Deque, supports stack operations, and documents amortized constant time for most operations."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Deque.html",
+      "evidence": "Verified LIFO push, pop and peek semantics on Deque."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Stack.html",
+      "evidence": "Confirmed Oracle's recommendation to prefer Deque implementations to legacy Stack."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "The complete NextGreater.java program copied verbatim into the final article was compiled and run with javac/java on OpenJDK 21.0.12.1: all five fixed assertions and 15,500 seeded random differential comparisons passed. No runtime performance measurement, full npm static site build, or DEV API publication is claimed. SHA-256 checked with standard abc vector and computed against submitted Markdown content."
+  }
+}
