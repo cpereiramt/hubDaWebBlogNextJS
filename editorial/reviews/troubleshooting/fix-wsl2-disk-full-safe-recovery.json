@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "ffc905fbecc8bde2bcb00cc91971cb8eada55a8e5e2b7ca89d0bfd21011d7c34",
+  "reviewer": "ChatGPT separate editorial review pass (same AI author; no independent human review)",
+  "reviewedAt": "2026-12-25T13:30:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Cross-checked Microsoft Learn WSL disk architecture, resize syntax and WSL 2.5 requirement, export and unregister precautions. Corrected an initial 512GB example potentially below default 1TB capacity. Windows commands were not executed."
+    },
+    "seo": {
+      "score": 18,
+      "evidence": "Specific disk full WSL2 intent, distinguishes Linux ENOSPC from unchanged Windows host allocation; aligned title, summary and unique slug, without volume/ranking claims."
+    },
+    "usefulness": {
+      "score": 14,
+      "evidence": "Read-only diagnosis, disk and inode differentiation, targeted cleanup, supported expansion, backup, symptom-specific troubleshooting, verification and rollback constraints."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Compared all 12 tutorials and five troubleshooting files on master, plus zero open PRs; existing WSL guide addresses DNS, not disk capacity; prose independently composed."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Eight numbered H2 sections; separate Bash/PowerShell examples, decision table, explicit safety caveats and scannable troubleshooting."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Four official Microsoft Learn references consulted, all included in the article; no false claims of testing."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified Pages Router static category routes and dynamic slug route; checked existing WSL DNS troubleshooting article filename and /en/troubleshooting/ category route."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/disk-space",
+      "evidence": "WSL2 ext4 VHDX, resizing requirements, capacity distinction, AppData handling warnings."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/basic-commands",
+      "evidence": "WSL list, shutdown, export, and unregister semantics."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/wsl-config",
+      "evidence": "WSL VHD maximum configuration and distinction between virtual limit and physical allocation."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/troubleshooting",
+      "evidence": "Microsoft's troubleshooting and escalation framework."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "Microsoft documentation consulted, command syntax and implications reviewed manually; no Windows/WSL execution environment was available. Actual disk cleanup, resize, Windows build and CI outcomes are unverified."
+  }
+}
