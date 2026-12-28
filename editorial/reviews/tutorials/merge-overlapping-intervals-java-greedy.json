@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "affd850ccaaf2f4655dfc8da95377762e3efac696ff4aabd590efd8ed548d83e",
+  "reviewer": "ChatGPT GPT-6 separate editorial critique pass (same AI as writer; no independent human review)",
+  "reviewedAt": "2026-12-28T13:40:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 29,
+      "evidence": "Reviewed closed-interval invariant, touching semantics, sorted scan, maximum end containment, comparator overflow and Java 8+ standard-library contract against Oracle Java SE 21 APIs. Extracted final Java class and ran javac/java using OpenJDK 21.0.12.1: deterministic and small-domain exhaustive checks passed. No production integration or benchmark."
+    },
+    "seo": {
+      "score": 18,
+      "evidence": "Specific English search intent: merge overlapping intervals Java sorting greedy algorithm coding interview. Public interview tutorials and official docs were inspected as qualitative signals; no search-volume or ranking metrics claimed."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Prerequisites, original maintenance-window example, quadratic baseline, optimized invariant, walkthrough, runnable tests, edge-case table, Big-O, half-open alternative, troubleshooting, verification and rollback."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Compared all 12 tutorial and six troubleshooting guide filenames in master 26adcc5e46abf3a3be554a63330af13933bbebef and found zero open PRs. None covers merging intervals; original explanations and examples, established algorithmic pattern."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Eight numbered H2 sections; defines interval semantics before code, uses explicit trace table, bounded tests, common pitfalls and clear limitations."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Directly consulted Oracle Java SE 21 Arrays, Comparator and ArrayList documentation; three exact HTTPS references included in article."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified guide filenames for binary search and two pointers and Pages Router /en/tutorials category and dynamic article paths on master."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html",
+      "evidence": "Comparator-based Arrays.sort for object-array rows."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html",
+      "evidence": "Comparator.comparingInt and integer extracted key comparator."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html",
+      "evidence": "Dynamic list add used to collect merged blocks."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "Extracted the sole fenced Java program from exact Markdown into MergeIntervals.java. Ran javac MergeIntervals.java and java MergeIntervals with OpenJDK 21.0.12.1; observed 'All interval merging checks passed'. Verified sample, empty, contained, extreme integer values, invalid input rejection, immutability and all sequences of length 0..3 of 15 valid closed ranges from [-2,2] against independent point-coverage oracle. Repository build and CI not yet executed."
+  }
+}
