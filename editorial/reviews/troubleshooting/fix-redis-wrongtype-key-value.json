@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "157aeff2869a7176c208e68b29837116039d7bdf9fd555ebaa7ccc6270aa0f75",
+  "reviewer": "ChatGPT GPT-6 separate editorial critique pass (same AI as author; no independent human review)",
+  "reviewedAt": "2026-12-29T14:00:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Reviewed command/type matching, TYPE/EXISTS/TTL and server error semantics against official Redis WRONGTYPE and keyspace docs; inspected SCAN cursor caveats and UNLINK data-loss implications. All example CLI commands are documented but were not executed against a Redis server. No version-specific unsupported feature was claimed."
+    },
+    "seo": {
+      "score": 18,
+      "evidence": "Exact error phrase included in title, summary and prose, with symptom-first diagnosis and Redis/Spring Data Redis intent. Public evidence: Redis official error reference, keyspace and client errors pages and third-party discussions; no invented volumes, trends, rankings or click metrics."
+    },
+    "usefulness": {
+      "score": 14,
+      "evidence": "Shows nondestructive diagnosis before production recovery; command/type table, isolated reproduction recipe, key collision investigation, multiple safe migration options, verification, rollback, security and cluster limitations."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Compared all 13 tutorial and 6 troubleshooting filenames on master a2e4f84ac29d46b38434147c786fd60f43e01c26 and zero open PRs. No existing Redis WRONGTYPE guide; independently authored decision sequence and illustrative key namespace."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Nine structured H2 sections, technical but accessible explanations, diagnostic and recovery tables, explicit read-only versus destructive operations."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Consulted five official Redis HTTPS pages actually present in the Markdown, including WRONGTYPE, TYPE, keyspace, SCAN and UNLINK."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified the referenced PostgreSQL blocking sessions troubleshooting filename in master and existing Pages Router category/static guide routes /en/troubleshooting/."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://redis.io/docs/latest/develop/reference/errors/common/wrongtype/",
+      "evidence": "Confirmed exact WRONGTYPE wording and invalid command/key-type relationship."
+    },
+    {
+      "url": "https://redis.io/docs/latest/commands/type/",
+      "evidence": "Confirmed TYPE reports the stored Redis type or none."
+    },
+    {
+      "url": "https://redis.io/docs/latest/develop/use/keyspace/",
+      "evidence": "Confirmed one value of one type per key, TTL and keyspace behavior."
+    },
+    {
+      "url": "https://redis.io/docs/latest/commands/scan/",
+      "evidence": "Confirmed incremental scanning, cursor semantics, COUNT as hint and iteration limitations."
+    },
+    {
+      "url": "https://redis.io/docs/latest/commands/unlink/",
+      "evidence": "Confirmed asynchronous deletion semantics and destructive nature of UNLINK."
+    }
+  ],
+  "codeVerification": {
+    "status": "documentation-based",
+    "evidence": "No running Redis server or authenticated test instance was available. Redis CLI blocks were inspected against official command documentation, with mutation and expected behavior clearly marked as unexecuted. Local structural Markdown check and exact UTF-8 SHA-256 were executed; repository CI and build are separate."
+  }
+}
