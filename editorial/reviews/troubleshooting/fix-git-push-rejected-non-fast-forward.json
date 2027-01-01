@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "2f675b90d855854940fa5fe150274cb89ce53346284c15e6e22d362b28a62267",
+  "reviewer": "ChatGPT GPT-6 separate editorial critique pass (same AI as writer; not independent human review)",
+  "reviewedAt": "2026-12-30T14:15:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 29,
+      "evidence": "Consulted official Git push/pull/rebase documentation and GitHub non-fast-forward guide. Reproduced non-fast-forward push rejection in disposable local bare remote with two clones using Git 2.47.3; observed rejected fetch first, 1/1 divergent counts. Executed successful merge and independent successful rebase recovery with no force, checking both contributors' files and remote ancestry. Broader team/protected-branch behavior was not tested."
+    },
+    "seo": {
+      "score": 18,
+      "evidence": "Search query git push rejected non-fast-forward without losing commits is matched by title, summary, slug and headings. Official GitHub guide and Stack Overflow questions demonstrate qualitative recurring intent, without private Analytics/Search Console or invented keyword volume."
+    },
+    "usefulness": {
+      "score": 15,
+      "evidence": "Read-only initial diagnosis, explicit range direction, local rescue pointer, clean-tree precautions, merge/rebase decision table, expected outputs, conflict recovery, protected-branch differentiation, verification, prevention and rollback risks."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Compared 13 tutorials and 7 troubleshooting filenames in master c0fd1fa2872fcda7126c518b01f5b660446bb2fb and zero open PRs. No same-intent Git push guide; independently composed scenarios and prose."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Nine H2 sections, clear developer-focused language, example history diagram, short command blocks and operational caveats."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Reviewed Git official push, pull, rebase manuals and GitHub non-fast-forward error guide, all four exact HTTPS URLs present in Markdown."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified English category static route pages/en/[category]/index.js, dynamic guide routing pages/en/[category]/[...slug].js and /en/troubleshooting/ and /en/tutorials/ links; /blog/ and /pt-br/ preserved."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://git-scm.com/docs/git-push",
+      "evidence": "Non-fast-forward default refusal and dangers of forced update."
+    },
+    {
+      "url": "https://git-scm.com/docs/git-pull",
+      "evidence": "Fetch-and-integrate semantics and fast-forward-only behavior."
+    },
+    {
+      "url": "https://git-scm.com/docs/git-rebase",
+      "evidence": "Replayed commits, conflict resolution and abort operations."
+    },
+    {
+      "url": "https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors",
+      "evidence": "GitHub-specific rejection message and safe remote integration guidance."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "Executed Git 2.47.3 in isolated temporary bare remote plus clones: saw push rejection 'fetch first' and rev-list left-right 1/1; ran merge and rebase separately, verified both collaborator files remained, expected ancestor relation and successful non-force push. Documentation-only: protected branch and team workflow, unrelated histories, conflicts, and force-with-lease edge cases; npm static build/CI not run locally."
+  }
+}
