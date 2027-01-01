@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "0ac45827419a50b42a8d93ae0af691c19dcf785b156a99310c24e05508a48a7d",
+  "reviewer": "ChatGPT GPT-6 separate editorial critique pass (same AI author; no independent human review)",
+  "reviewedAt": "2027-01-01T06:21:44Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Compared the Map mutable-key warning, HashMap null values and Object equality/hash contracts against the Oracle Java SE 21 documentation. Corrected prose to distinguish an observed failed lookup from an unconditional guarantee. Compiled and executed the complete fenced Java class with OpenJDK 21.0.12.1; all three checks passed. No production cache or application run."
+    },
+    "seo": {
+      "score": 18,
+      "evidence": "Specific English intent around HashMap get returning null after a key mutation, distinct from lookup of absent keys or mappings with null values. Qualitative corroboration from Oracle API and Stack Overflow discussions; no private analytics, Google Trends figures, traffic or volume claims."
+    },
+    "usefulness": {
+      "score": 14,
+      "evidence": "Reproduction, diagnostic matrix, complete Java program, differentiated failure causes, safe immutable-key fix, map rebuild and controlled migration considerations, verification and rollback guidance."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Compared all 13 tutorials and 8 troubleshooting filenames in master dfc8280bd53a9d972368effbeb7a847e36b4eb89 and zero open PRs. Existing HashMap content covers prefix sums, not mutable-key lookup failures. Independently authored code and examples."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Nine H2 sections, issue-first title, Java 8-compatible full program, explanatory table and targeted recovery alternatives. Reviewed for unsafe HTML/MDX and revised a generic expression that triggered the lexical checker."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Four official Oracle Java SE 21 HTTPS APIs actually checked and linked in the Markdown; distinction between documentation and execution is explicit."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Verified source filenames prefix-sum-hashmap-java-count-subarrays and binary-search-lower-upper-bound-java and the /en/tutorials/ and /en/troubleshooting/ routes in the Pages Router."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html",
+      "evidence": "Oracle warns that modifying a key affecting equality while stored makes behavior unspecified; containsKey and null-value considerations."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+      "evidence": "HashMap null mapping semantics, unsynchronized access and iteration caveats."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+      "evidence": "Object equality and hashCode consistency contracts that mutable fields can violate."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/IdentityHashMap.html",
+      "evidence": "IdentityHashMap uses reference identity and is not a universal repair for mutable-key errors."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "Extracted complete Java fenced class to HashMapMutableKeyDemo.java. Compiled with javac and ran java using OpenJDK 21.0.12.1; observed All HashMap key checks passed. The class checks mutated-key lookup miss and retained entry in the selected example, stable-key lookups, and explicit-null vs absent key behavior. Structural Markdown checks and SHA-256 known-vector check executed. No repository npm build, CI or staging service executed."
+  }
+}
