@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "articleSha256": "de76a7e15845faa54962613b1ffd73f41ba2bd44bc8c16437ce864b626eb1c20",
+  "reviewer": "ChatGPT GPT-6, separate editorial critique pass (same AI as author; no independent human review)",
+  "reviewedAt": "2027-01-02T13:18:00Z",
+  "criteria": {
+    "technicalAccuracy": {
+      "score": 28,
+      "evidence": "Checked Java SE 21 PriorityQueue heap and iterator semantics, Comparator contract and Integer.compare against three Oracle API pages. Extracted and compiled the complete standalone Java class with OpenJDK 21.0.12.1; running the class passed, including the overflow sign counterexample, 125 three-item input combinations and min/max and tie-break assertions. No live app integration or performance benchmark."
+    },
+    "seo": {
+      "score": 18,
+      "evidence": "Specific high-intent English phrase PriorityQueue wrong order comparator overflow appears in title, summary and introduction. Public Stack Overflow examples establish qualitative relevance; no numeric Google Trends, search volumes or rankings were available or claimed."
+    },
+    "usefulness": {
+      "score": 14,
+      "evidence": "Provides symptoms differential diagnosis, overflow explanation, safe comparator replacements, full reproducible program, tests, edge cases, mutable priorities, performance, rollout, rollback and interview lessons."
+    },
+    "originality": {
+      "score": 14,
+      "evidence": "Compared 13 English tutorials, 9 troubleshooting guides and zero open PRs on master ccf18537c545eb761caaa4093b6e445ecd8e3def. Existing monotonic-stack and other Java articles do not cover PriorityQueue comparator overflow; independently written examples and explanations."
+    },
+    "readability": {
+      "score": 9,
+      "evidence": "Eight H2 sections, concrete cause and symptom table, runnable code and corrective examples. Revised inline angle-bracket generic types in prose to pass conservative executable-MDX detection."
+    },
+    "references": {
+      "score": 5,
+      "evidence": "Three consulted Java SE 21 official documentation pages linked in article; public discussion links used only as qualitative evidence."
+    },
+    "internalLinks": {
+      "score": 5,
+      "evidence": "Validated master filenames monotonic-stack-next-greater-element-java.md and binary-search-lower-upper-bound-java.md plus Pages Router /en/tutorials/ and /en/troubleshooting/ routes."
+    }
+  },
+  "blockers": [],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html",
+      "evidence": "Confirmed unordered iterator, head behavior and documented complexity."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html",
+      "evidence": "Confirmed sign contract, reverseOrder and comparingInt semantics."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html",
+      "evidence": "Confirmed Integer.compare operation and signed integer extremes."
+    }
+  ],
+  "codeVerification": {
+    "status": "executed",
+    "evidence": "Extracted the standalone class from the final Markdown to PriorityQueueComparatorFix.java and ran javac then java with OpenJDK 21.0.12.1, observing 'All PriorityQueue comparator checks passed'. Checked subtraction overflow sign, safe compare sign antisymmetry, min-heap and max-heap poll order for fixed and 125 exhaustive three-element domain cases, and composite priority tie-break. SHA-256 of exact UTF-8 Markdown computed locally (de76a7e15845faa54962613b1ffd73f41ba2bd44bc8c16437ce864b626eb1c20); known abc vector verified. No repository CI/build or application tests claimed."
+  }
+}
